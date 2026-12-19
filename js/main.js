@@ -4,34 +4,50 @@
 
   /* =====================================================================
      CATÁLOGO · editar aquí (ver LEIA-ME.md)
-     - price: "Consultar" (texto) o un número (ej.: 29.9 → "29,90 €" y subtotal en la bolsa)
-     - image: ruta de la foto (ej.: "img/productos/anillo-solitario.jpg"). Vacío = ilustración.
-     - art / bg / metal: ilustración que se usa mientras no haya foto.
-       art: ring · band · necklace · chain · hoops · huggies · bracelet · tennis
-       bg: emerald · ivory · peach · ink      metal: gold · steel
-     TODO: sustituir estas piezas de muestra por el catálogo real de la clienta.
+     - price: número (12.99 → "12,99 €", entra en el subtotal) o "Consultar" (texto)
+     - compareAt: precio anterior tachado (opcional, número)
+     - badge: etiqueta sobre la foto (opcional, ej.: "-20 %")
+     - image: ruta de la foto. Vacío "" = ilustración (art).
+     - art: hoops · huggies · necklace · chain · ring · band · bracelet · tennis · bag · glasses · watch
+     - feats: etiquetas de la vista rápida (opcional)
+     - demo: true = pieza de muestra con ilustración (sustituir por las reales)
+     Los precios tachados de las 2 piezas reales se calcularon a partir del
+     "20 % de descuento" que se ve en TikTok Shop → TODO: confirmar con la clienta.
      ===================================================================== */
+  var JOYA = ["Acero inoxidable", "Waterproof", "Hipoalergénica"];
   var PRODUCTOS = [
-    { id: "anillo-solitario", name: "Anillo Solitario", category: "anillos", price: "Consultar", image: "", art: "ring", bg: "emerald", metal: "gold",
-      desc: "Un solitario de inspiración clásica, con un punto de luz central que atrapa todas las miradas. Para llevar todos los días o para un momento especial." },
-    { id: "anillo-eternity", name: "Anillo Eternity", category: "anillos", price: "Consultar", image: "", art: "band", bg: "ivory", metal: "gold",
-      desc: "Una línea continua de brillo alrededor del dedo. Precioso solo o combinado con otros anillos." },
-    { id: "collar-gota", name: "Collar Gota de Luz", category: "collares", price: "Consultar", image: "", art: "necklace", bg: "peach", metal: "gold",
+    { id: "pendientes-argolla-trenzada", name: "Pendientes Argolla Trenzada", category: "pendientes", price: 12.99, compareAt: 16.24, badge: "-20 %",
+      image: "img/produto-pendientes-argolla.jpg", art: "hoops", feats: JOYA,
+      desc: "Aros dorados con textura trenzada: ligeros, luminosos y fáciles de combinar, del día a día a la noche." },
+    { id: "bolsos-camel", name: "Bolsos Camel", category: "bolsos", price: 35, compareAt: 43.75, badge: "-20 %",
+      image: "img/produto-bolsos.jpg", art: "bag", feats: ["Cadena dorada", "Formato bandolera"],
+      desc: "Bolso bandolera en tono camel con cadena dorada. Elegante y práctico para acompañarte todo el día." },
+    { id: "collar-gota", name: "Collar Gota de Luz", category: "collares", price: "Consultar", image: "", art: "necklace", demo: true, feats: JOYA,
       desc: "Cadena fina con un colgante en forma de gota. Delicado, femenino y fácil de combinar." },
-    { id: "collar-doble", name: "Collar Doble Punto de Luz", category: "collares", price: "Consultar", image: "", art: "chain", bg: "ink", metal: "steel",
-      desc: "Dos cadenas a distinto largo con pequeños puntos de luz. El efecto capas en una sola pieza." },
-    { id: "aros-clasicos", name: "Aros Clásicos", category: "pendientes", price: "Consultar", image: "", art: "hoops", bg: "ivory", metal: "gold",
-      desc: "Los aros que combinan con todo: del vaquero al vestido de fiesta." },
-    { id: "mini-aros-brillo", name: "Mini Aros Brillo", category: "pendientes", price: "Consultar", image: "", art: "huggies", bg: "emerald", metal: "steel",
+    { id: "anillo-solitario", name: "Anillo Solitario", category: "anillos", price: "Consultar", image: "", art: "ring", demo: true, feats: JOYA,
+      desc: "Un solitario de inspiración clásica, con un punto de luz central. Para llevar todos los días o para un momento especial." },
+    { id: "pulsera-riviera", name: "Pulsera Riviera", category: "pulseras", price: "Consultar", image: "", art: "tennis", demo: true, feats: JOYA,
+      desc: "Una fila de brillo alrededor de la muñeca. Elegancia sin esfuerzo." },
+    { id: "gafas-sol", name: "Gafas de Sol Camel", category: "gafas", price: "Consultar", image: "", art: "glasses", demo: true, feats: ["Para tu día a día"],
+      desc: "Montura dorada y lentes en tono tostado. El accesorio que completa cualquier look." },
+    { id: "reloj-dorado", name: "Reloj Dorado", category: "relojes", price: "Consultar", image: "", art: "watch", demo: true, feats: ["Para tu día a día"],
+      desc: "Esfera clara y brazalete dorado de eslabones. Discreto, elegante y para todos los días." },
+    { id: "mini-aros-brillo", name: "Mini Aros Brillo", category: "pendientes", price: "Consultar", image: "", art: "huggies", demo: true, feats: JOYA,
       desc: "Aros pequeños y ajustados con detalle de brillo. Perfectos para el día a día." },
-    { id: "pulsera-eslabones", name: "Pulsera Eslabones", category: "pulseras", price: "Consultar", image: "", art: "bracelet", bg: "peach", metal: "steel",
+    { id: "collar-doble", name: "Collar Doble Punto de Luz", category: "collares", price: "Consultar", image: "", art: "chain", demo: true, feats: JOYA,
+      desc: "Dos cadenas a distinto largo con pequeños puntos de luz. El efecto capas en una sola pieza." },
+    { id: "anillo-eternity", name: "Anillo Eternity", category: "anillos", price: "Consultar", image: "", art: "band", demo: true, feats: JOYA,
+      desc: "Una línea continua de brillo alrededor del dedo. Precioso solo o combinado con otros anillos." },
+    { id: "pulsera-eslabones", name: "Pulsera Eslabones", category: "pulseras", price: "Consultar", image: "", art: "bracelet", demo: true, feats: JOYA,
       desc: "Eslabones con carácter para un look moderno. Sola o acompañada de otras pulseras." },
-    { id: "pulsera-riviera", name: "Pulsera Riviera", category: "pulseras", price: "Consultar", image: "", art: "tennis", bg: "ink", metal: "gold",
-      desc: "Una fila de brillo alrededor de la muñeca. Elegancia sin esfuerzo." }
+    { id: "aros-clasicos", name: "Aros Clásicos", category: "pendientes", price: "Consultar", image: "", art: "hoops", demo: true, feats: JOYA,
+      desc: "Los aros que combinan con todo: del vaquero al vestido de fiesta." }
   ];
 
-  var CATEGORIAS = { anillos: "Anillos", collares: "Collares", pendientes: "Pendientes", pulseras: "Pulseras" };
-  var ART = { ring: "art-ring", band: "art-band", necklace: "art-necklace", chain: "art-chain", hoops: "art-hoops", huggies: "art-huggies", bracelet: "art-bracelet", tennis: "art-tennis" };
+  var CATEGORIAS = { pendientes: "Pendientes", collares: "Collares", anillos: "Anillos", pulseras: "Pulseras", bolsos: "Bolsos", gafas: "Gafas", relojes: "Relojes" };
+  var ART = { ring: "art-ring", band: "art-band", necklace: "art-necklace", chain: "art-chain", hoops: "art-hoops", huggies: "art-huggies", bracelet: "art-bracelet", tennis: "art-tennis", bag: "art-bag", glasses: "art-glasses", watch: "art-watch" };
+  /* Ajuste vertical de cada pieza sobre la peana */
+  var ART_Y = { necklace: 22, chain: 20, tennis: 34, bracelet: 32, glasses: 36, watch: 28 };
   var PAISES = ["España", "Alemania", "Austria", "Bélgica", "Bulgaria", "Chipre", "Croacia", "Dinamarca", "Eslovaquia", "Eslovenia", "Estonia", "Finlandia", "Francia", "Grecia", "Hungría", "Irlanda", "Italia", "Letonia", "Lituania", "Luxemburgo", "Malta", "Países Bajos", "Polonia", "Portugal", "República Checa", "Rumanía", "Suecia", "Otro país (lo indico en el mensaje)"];
   var WHATSAPP = "34684765061";
   var KEY_BAG = "camel-bolsa";
@@ -57,27 +73,40 @@
       localStorage.setItem(key, JSON.stringify(val));
     } catch (e) { return null; }
   }
-  var euro = (window.Intl && Intl.NumberFormat) ? new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }) : null;
-  function priceText(p) {
-    if (typeof p.price === "number") return euro ? euro.format(p.price) : p.price.toFixed(2).replace(".", ",") + " €";
-    return "Consultar precio";
+  var euroFmt = (window.Intl && Intl.NumberFormat) ? new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }) : null;
+  function euro(n) { return euroFmt ? euroFmt.format(n) : n.toFixed(2).replace(".", ",") + " €"; }
+  function hasPrice(p) { return typeof p.price === "number"; }
+  function priceText(p) { return hasPrice(p) ? euro(p.price) : "Consultar precio"; }
+  function priceHtml(p) {
+    if (!hasPrice(p)) return "Consultar precio";
+    return '<span>' + euro(p.price) + '</span>' + (typeof p.compareAt === "number" ? '<s aria-label="Antes ' + euro(p.compareAt) + '">' + euro(p.compareAt) + '</s>' : "");
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function artSvg(p) {
-    return '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"' + (p.metal === "steel" ? ' style="--metal:url(#gSteel)"' : "") + '><use href="#' + (ART[p.art] || "art-ring") + '"/></svg>';
+  /* Ilustración: pieza dorada sobre peana de mármol */
+  function artSvg(p, bare) {
+    var id = ART[p.art] || "art-ring";
+    if (bare) return '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#' + id + '" width="200" height="200"/></svg>';
+    var y = ART_Y[p.art] || 26;
+    return '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"' + (p.metal === "steel" ? ' style="--metal:url(#gSteel)"' : "") + '>' +
+      '<use href="#plinth" width="200" height="200"/><g transform="translate(28 ' + y + ') scale(.72)"><use href="#' + id + '" width="200" height="200"/></g></svg>';
   }
-  function photo(p) {
-    return p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + ', joya de acero de Camel Joyería" width="600" height="750" loading="lazy" decoding="async">' : "";
+  function photo(p, lazy) {
+    return p.image ? '<span class="ph"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + ' de Camel Joyería" width="174" height="162"' + (lazy === false ? "" : ' loading="lazy"') + ' decoding="async"></span>' : "";
   }
-  /* Si la foto no existe, se queda la ilustración */
+  /* Si la foto no existe, vuelve la ilustración */
   function guardImages(scope) {
-    $$("img", scope).forEach(function (img) {
-      img.addEventListener("error", function () { img.remove(); }, { once: true });
+    $$(".ph img", scope).forEach(function (img) {
+      img.addEventListener("error", function () {
+        var box = img.closest(".has-photo");
+        if (box) box.classList.remove("has-photo");
+        var ph = img.closest(".ph");
+        if (ph) ph.remove();
+      }, { once: true });
     });
   }
 
   /* =====================================================================
-     INTRO
+     INTRO (≤ 2 s)
      ===================================================================== */
   var heroEl = $(".hero");
   var heroStarted = false;
@@ -91,7 +120,7 @@
     startHero();
   }
 
-  /* Brillantes del nudo: puntos generados a lo largo de la línea de pavé */
+  /* Brillantes del nudo: puntos a lo largo de la línea de pavé */
   var dotsG = $(".knot--intro .knot__dots");
   if (dotsG && !reduceMotion) {
     var idx = 0, NS = "http://www.w3.org/2000/svg";
@@ -102,7 +131,7 @@
         var c = document.createElementNS(NS, "circle");
         c.setAttribute("cx", pt.x.toFixed(2));
         c.setAttribute("cy", pt.y.toFixed(2));
-        c.setAttribute("r", "1.2");
+        c.setAttribute("r", "1.15");
         c.style.setProperty("--i", idx++);
         dotsG.appendChild(c);
       }
@@ -112,7 +141,7 @@
   if (reduceMotion || window.scrollY > 120) {
     skipIntro();
   } else {
-    setTimeout(startHero, 1950);
+    setTimeout(startHero, 1450);
     ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (ev) {
       window.addEventListener(ev, function once() {
         if (!heroStarted) skipIntro();
@@ -120,18 +149,35 @@
       }, { passive: true });
     });
   }
-  setTimeout(function () { var i = $(".intro"); if (i) i.remove(); }, 3200);
+  setTimeout(function () { var i = $(".intro"); if (i) i.remove(); }, 2300);
 
   /* =====================================================================
-     REVEAL AL HACER SCROLL (IntersectionObserver + barrido de seguridad)
+     REVELAR AL HACER SCROLL (IntersectionObserver + barrido de seguridad)
      ===================================================================== */
   var pending = $$(".reveal, .title:not(.hero__title)");
-  function reveal(el) { el.classList.add("in"); }
+  var counters = $$("[data-count]");
+  function countUp(el) {
+    var end = +el.getAttribute("data-count");
+    if (reduceMotion) { el.textContent = end; return; }
+    var t0 = performance.now(), dur = 1600;
+    (function tick(t) {
+      var k = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+  function reveal(el) {
+    el.classList.add("in");
+    var c = el.querySelector && el.querySelector("[data-count]");
+    if (c && !c.dataset.done) { c.dataset.done = "1"; countUp(c); }
+  }
+  if (!reduceMotion) counters.forEach(function (c) { c.textContent = "0"; });
+  var io = null;
   if (reduceMotion || !("IntersectionObserver" in window)) {
     pending.forEach(reveal);
     pending = [];
   } else {
-    var io = new IntersectionObserver(function (entries) {
+    io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
       });
@@ -151,47 +197,35 @@
   }
 
   /* =====================================================================
-     UN SOLO BUCLE rAF: cabecera, anillo del hero, líneas doradas
+     UN SOLO BUCLE rAF: cabecera + paralaje suave del hero (logo, peana, joya)
      ===================================================================== */
   var header = $(".header");
-  var ring = $(".hero__ring");
-  var lines = $$(".goldline").map(function (svg) { return { svg: svg, paths: $$("path", svg), vis: false }; });
+  var layers = [
+    { el: $(".arch__logo"), k: -0.05, m: 4 },
+    { el: $(".arch__plinth"), k: 0.035, m: 2 },
+    { el: $(".arch__jewel"), k: 0.06, m: 7 }
+  ].filter(function (l) { return l.el; });
   var heroVisible = true;
-  var pointer = { x: 0, y: 0 };
-  var rot = { x: 0, y: 0, tx: 0, ty: 0 };
+  var pointer = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
   var running = false, lastScrolled = null, lastSweep = 0;
 
   function frame(t) {
-    var y = window.scrollY, vh = window.innerHeight, busy = false;
-
+    var y = window.scrollY, busy = false;
     var scrolled = y > 30;
     if (scrolled !== lastScrolled) { header.classList.toggle("is-scrolled", scrolled); lastScrolled = scrolled; }
 
-    if (!reduceMotion && ring && heroVisible) {
-      if (finePointer) { rot.tx = pointer.y * -10; rot.ty = pointer.x * 22; }
-      else { var p = Math.min(1, y / vh); rot.tx = p * 18; rot.ty = Math.sin(p * Math.PI) * 26; }
-      rot.x += (rot.tx - rot.x) * 0.07;
-      rot.y += (rot.ty - rot.y) * 0.07;
-      ring.style.setProperty("--rx", rot.x.toFixed(2) + "deg");
-      ring.style.setProperty("--ry", rot.y.toFixed(2) + "deg");
-      if (Math.abs(rot.tx - rot.x) > 0.05 || Math.abs(rot.ty - rot.y) > 0.05) busy = true;
-    }
-
-    if (!reduceMotion) {
-      for (var i = 0; i < lines.length; i++) {
-        var L = lines[i];
-        if (!L.vis) continue;
-        var r = L.svg.getBoundingClientRect();
-        var prog = (vh - r.top) / (vh + r.height * 0.55);
-        for (var j = 0; j < L.paths.length; j++) {
-          var pj = Math.max(0, Math.min(1, prog * 1.25 - j * 0.12));
-          L.paths[j].style.strokeDashoffset = (1 - pj).toFixed(4);
-        }
+    if (!reduceMotion && heroVisible && layers.length) {
+      cur.x += (pointer.x - cur.x) * 0.06;
+      cur.y += (pointer.y - cur.y) * 0.06;
+      if (Math.abs(pointer.x - cur.x) > 0.001 || Math.abs(pointer.y - cur.y) > 0.001) busy = true;
+      var sy = Math.min(y, 900);
+      for (var i = 0; i < layers.length; i++) {
+        var L = layers[i];
+        L.el.style.transform = "translate(" + (cur.x * L.m).toFixed(2) + "px," + (sy * L.k * 1.6 + cur.y * L.m).toFixed(2) + "px)";
       }
     }
 
     if (t - lastSweep > 160) { sweepReveal(); lastSweep = t; }
-
     if (busy) requestAnimationFrame(frame); else running = false;
   }
   function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
@@ -205,42 +239,13 @@
     }, { passive: true });
   }
   if ("IntersectionObserver" in window) {
-    var lio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        lines.forEach(function (L) { if (L.svg === e.target) L.vis = e.isIntersecting; });
-        if (e.target === heroEl) heroVisible = e.isIntersecting;
-      });
+    new IntersectionObserver(function (entries) {
+      heroVisible = entries[0].isIntersecting;
+      root.classList.toggle("hero-off", !heroVisible);
       kick();
-    });
-    lines.forEach(function (L) { lio.observe(L.svg); });
-    lio.observe(heroEl);
-  } else {
-    lines.forEach(function (L) { L.vis = true; });
+    }).observe(heroEl);
   }
   kick();
-
-  /* Destellos en el diamante: uno de cada vez, solo con el hero visible */
-  var glints = $$(".glint");
-  if (!reduceMotion && glints.length) {
-    glints.forEach(function (g) { g.addEventListener("animationend", function () { g.classList.remove("pop"); }); });
-    setInterval(function () {
-      if (!heroVisible || document.hidden || !heroStarted) return;
-      var g = glints[Math.floor(Math.random() * glints.length)];
-      if (!g.classList.contains("pop")) g.classList.add("pop");
-    }, 520);
-  }
-
-  /* Botón magnético (solo ratón) */
-  if (finePointer && !reduceMotion) {
-    $$(".magnetic").forEach(function (b) {
-      b.addEventListener("pointermove", function (e) {
-        var r = b.getBoundingClientRect();
-        b.style.setProperty("--bx", ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + "px");
-        b.style.setProperty("--by", ((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + "px");
-      });
-      b.addEventListener("pointerleave", function () { b.style.setProperty("--bx", "0px"); b.style.setProperty("--by", "0px"); });
-    });
-  }
 
   /* =====================================================================
      MENÚ MÓVIL
@@ -256,7 +261,7 @@
     } else {
       menu.classList.remove("is-open");
       root.style.overflow = "";
-      setTimeout(function () { if (!menu.classList.contains("is-open")) menu.hidden = true; }, reduceMotion ? 0 : 720);
+      setTimeout(function () { if (!menu.classList.contains("is-open")) menu.hidden = true; }, reduceMotion ? 0 : 520);
     }
   }
   burger.addEventListener("click", function () { setMenu(burger.getAttribute("aria-expanded") !== "true"); });
@@ -316,35 +321,26 @@
   var grid = $("[data-grid]");
   grid.innerHTML = PRODUCTOS.map(function (p) {
     return '<li class="card reveal" data-cat="' + p.category + '" data-id="' + p.id + '">' +
-      '<button class="card__media bg-' + (p.bg || "ivory") + '" type="button" data-quick="' + p.id + '" aria-label="Vista rápida: ' + esc(p.name) + '">' +
-        artSvg(p) + photo(p) + '<span class="card__qv" aria-hidden="true">Vista rápida</span>' +
-      '</button>' +
-      '<button class="card__add" type="button" data-add="' + p.id + '" aria-label="Añadir ' + esc(p.name) + ' a la bolsa">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' +
-      '</button>' +
+      '<div class="card__frame">' +
+        '<button class="card__media' + (p.image ? " has-photo" : "") + '" type="button" data-quick="' + p.id + '" aria-label="Vista rápida: ' + esc(p.name) + '">' +
+          artSvg(p) + photo(p) + '<span class="card__qv" aria-hidden="true">Vista rápida</span>' +
+        '</button>' +
+        (p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : "") +
+        '<button class="card__add" type="button" data-add="' + p.id + '" aria-label="Añadir ' + esc(p.name) + ' a la bolsa">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' +
+        '</button>' +
+      '</div>' +
       '<div class="card__body">' +
         '<p class="card__cat">' + CATEGORIAS[p.category] + '</p>' +
         '<h3 class="card__name"><button type="button" data-quick="' + p.id + '">' + esc(p.name) + '</button></h3>' +
-        '<p class="card__price">' + priceText(p) + '</p>' +
+        '<p class="card__price' + (hasPrice(p) ? "" : " ask") + '">' + priceHtml(p) + '</p>' +
       '</div></li>';
   }).join("");
   guardImages(grid);
   $$(".card", grid).forEach(function (c, i) {
     c.style.setProperty("--d", i % 4);
-    if (io && !reduceMotion) io.observe(c); else reveal(c);
-    pending.push(c);
+    if (io) { io.observe(c); pending.push(c); } else reveal(c);
   });
-
-  /* Reflejo especular que sigue al puntero */
-  if (finePointer) {
-    grid.addEventListener("pointermove", function (e) {
-      var m = e.target.closest && e.target.closest(".card__media");
-      if (!m) return;
-      var r = m.getBoundingClientRect();
-      m.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
-      m.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
-    }, { passive: true });
-  }
 
   var chips = $$("[data-filter]");
   function applyFilter(cat) {
@@ -384,7 +380,7 @@
       if (!$("dialog[open]")) root.style.overflow = "";
       if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
       if (cb) cb();
-    }, reduceMotion ? 0 : 420);
+    }, reduceMotion ? 0 : 450);
   }
   $$("dialog.sheet").forEach(function (d) {
     d.addEventListener("cancel", function (e) { e.preventDefault(); closeDialog(d); });
@@ -402,15 +398,16 @@
     var p = byId[id];
     if (!p) return;
     qvProduct = p; qvQty = 1;
-    qvMedia.className = "qv__media bg-" + (p.bg || "ivory");
-    qvMedia.innerHTML = artSvg(p) + photo(p);
+    qvMedia.className = "qv__media" + (p.image ? " has-photo" : "");
+    qvMedia.innerHTML = artSvg(p) + photo(p, false);
     guardImages(qvMedia);
     $("[data-qv-cat]").textContent = CATEGORIAS[p.category];
     $("[data-qv-title]").textContent = p.name;
-    $("[data-qv-price]").textContent = priceText(p);
+    $("[data-qv-price]").innerHTML = priceHtml(p) + (p.badge ? ' <span class="badge">' + esc(p.badge) + "</span>" : "");
     $("[data-qv-desc]").textContent = p.desc || "";
+    $("[data-qv-feats]").innerHTML = (p.feats || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
     qvQtyOut.textContent = "1";
-    $("[data-qv-ask]").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("¡Hola Camel! Me interesa la pieza «" + p.name + "». ¿Me dais más información?");
+    $("[data-qv-ask]").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("¡Hola Camel! Me interesa la pieza «" + p.name + "»" + (hasPrice(p) ? " (" + priceText(p) + ")" : "") + ". ¿Me dais más información?");
     openDialog(qv);
   }
   $("[data-qv-minus]").addEventListener("click", function () { qvQty = Math.max(1, qvQty - 1); qvQtyOut.textContent = qvQty; });
@@ -420,7 +417,9 @@
     closeDialog(qv, function () { addToBag(p.id, q, { x: r.left + r.width / 2, y: r.top + r.height / 2 }); });
   });
 
-  grid.addEventListener("click", function (e) {
+  /* Clics en tarjetas, ficha del hero y TikTok Shop */
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("dialog")) return;
     var add = e.target.closest("[data-add]");
     if (add) {
       var r = add.getBoundingClientRect();
@@ -458,24 +457,25 @@
     $("[data-bag-total-count]").textContent = n ? "(" + n + ")" : "";
   }
 
+  /* Subtotal solo si todas las piezas de la bolsa tienen precio numérico */
   function subtotal() {
-    var allNum = bag.length > 0 && bag.every(function (it) { return typeof byId[it.id].price === "number"; });
+    var allNum = bag.length > 0 && bag.every(function (it) { return hasPrice(byId[it.id]); });
     if (!allNum) return null;
-    return bag.reduce(function (s, it) { return s + byId[it.id].price * it.qty; }, 0);
+    return Math.round(bag.reduce(function (s, it) { return s + byId[it.id].price * it.qty; }, 0) * 100) / 100;
   }
 
   function updateCheckout() {
     var lines = bag.map(function (it) {
       var p = byId[it.id];
-      return "• " + it.qty + " × " + p.name + " (" + CATEGORIAS[p.category] + ")" + (typeof p.price === "number" ? " – " + priceText(p) : "");
+      return "• " + it.qty + " × " + p.name + " (" + CATEGORIAS[p.category] + ")" + (hasPrice(p) ? " – " + priceText(p) + (it.qty > 1 ? " c/u" : "") : " – precio a consultar");
     });
     var st = subtotal();
     var msg = "¡Hola Camel! Me gustaría pedir:\n\n" + lines.join("\n") +
-      (st !== null ? "\n\nSubtotal: " + (euro ? euro.format(st) : st) : "") +
+      (st !== null ? "\n\nSubtotal: " + euro(st) : "") +
       "\n\nEnvío a: " + country.value +
-      "\n\n¿Me confirmáis disponibilidad, precio y envío? ¡Gracias!";
+      "\n\n¿Me confirmáis disponibilidad, precio final y envío? ¡Gracias!";
     $("[data-checkout]").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
-    $("[data-bag-subtotal]").textContent = st !== null ? (euro ? euro.format(st) : st) : "Consultar precio";
+    $("[data-bag-subtotal]").textContent = st !== null ? euro(st) : "Consultar precio";
   }
 
   function renderBag() {
@@ -483,9 +483,9 @@
     bagList.innerHTML = bag.map(function (it) {
       var p = byId[it.id];
       return '<li class="bag__item" data-id="' + p.id + '">' +
-        '<div class="bag__thumb bg-' + (p.bg || "ivory") + '">' + artSvg(p) + photo(p) + '</div>' +
+        '<div class="bag__thumb' + (p.image ? " has-photo" : "") + '">' + artSvg(p) + photo(p) + '</div>' +
         '<div><p class="bag__meta">' + CATEGORIAS[p.category] + '</p><p class="bag__name">' + esc(p.name) + '</p>' +
-        '<p class="bag__price">' + priceText(p) + '</p>' +
+        '<p class="bag__price">' + priceHtml(p) + '</p>' +
         '<div class="qty" role="group" aria-label="Cantidad de ' + esc(p.name) + '">' +
           '<button type="button" data-dec aria-label="Restar uno">−</button><output aria-live="polite">' + it.qty + '</output><button type="button" data-inc aria-label="Sumar uno">+</button>' +
         '</div></div>' +
@@ -546,15 +546,15 @@
     var to = { x: tr.left + tr.width / 2, y: tr.top + tr.height / 2 };
     var fly = document.createElement("div");
     fly.className = "fly";
-    fly.innerHTML = artSvg(p);
+    fly.innerHTML = p.image ? '<img src="' + esc(p.image) + '" alt="">' : artSvg(p);
     document.body.appendChild(fly);
-    var midX = (from.x + to.x) / 2, midY = Math.min(from.y, to.y) - 120;
+    var midX = (from.x + to.x) / 2, midY = Math.min(from.y, to.y) - 110;
     var anim = fly.animate([
-      { transform: "translate(" + from.x + "px," + from.y + "px) scale(.4)", opacity: 0 },
-      { transform: "translate(" + from.x + "px," + (from.y - 20) + "px) scale(1.1)", opacity: 1, offset: 0.15 },
-      { transform: "translate(" + midX + "px," + midY + "px) scale(.85)", opacity: 1, offset: 0.55 },
-      { transform: "translate(" + to.x + "px," + to.y + "px) scale(.2)", opacity: .6 }
-    ], { duration: 900, easing: "cubic-bezier(.5,0,.3,1)" });
+      { transform: "translate(" + from.x + "px," + from.y + "px) scale(.5)", opacity: 0 },
+      { transform: "translate(" + from.x + "px," + (from.y - 16) + "px) scale(1)", opacity: 1, offset: 0.18 },
+      { transform: "translate(" + midX + "px," + midY + "px) scale(.8)", opacity: 1, offset: 0.58 },
+      { transform: "translate(" + to.x + "px," + to.y + "px) scale(.25)", opacity: .5 }
+    ], { duration: 950, easing: "cubic-bezier(.45,0,.25,1)" });
     anim.onfinish = function () { fly.remove(); updateBadges(true); };
   }
 
