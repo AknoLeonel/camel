@@ -1,0 +1,29 @@
+{%- comment -%}
+  Barra de envío gratis (solo informativa). El envío real lo calcula Shopify en el checkout
+  según Ajustes > Envío y entrega: el umbral de aquí debe coincidir con la tarifa gratuita configurada allí.
+{%- endcomment -%}
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | default: 0 | times: 100
+  assign show = false
+  if threshold > 0 and cart.item_count > 0 and cart.currency.iso_code == shop.currency
+    assign show = true
+    assign remaining = threshold | minus: cart.total_price
+    assign pct = cart.total_price | times: 100 | divided_by: threshold
+    if pct > 100
+      assign pct = 100
+    endif
+  endif
+-%}
+{%- if show -%}
+  <div class="ship-bar">
+    <p>
+      {%- if remaining > 0 -%}
+        {%- assign remaining_fmt = remaining | money -%}
+        {{ 'cart.free_shipping_remaining_html' | t: amount: remaining_fmt }}
+      {%- else -%}
+        {{ 'cart.free_shipping_reached' | t }}
+      {%- endif -%}
+    </p>
+    <span class="ship-bar__track" aria-hidden="true"><i style="--p:{{ pct | divided_by: 100.0 }}"></i></span>
+  </div>
+{%- endif -%}

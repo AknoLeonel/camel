@@ -1,0 +1,14 @@
+{%- comment -%}
+  Título por líneas con palabra destacada.
+  text: "Joyas de acero|que *brillan*|contigo"  →  "|" separa líneas, *texto* va en cursiva dorada.
+{%- endcomment -%}
+{%- assign lines = text | escape | split: '|' -%}
+{%- for line in lines -%}
+  {%- assign parts = line | strip | split: '*' -%}
+  <span class="ln"><span>
+    {%- for part in parts -%}
+      {%- assign odd = forloop.index0 | modulo: 2 -%}
+      {%- if odd == 1 -%}<em>{{ part }}</em>{%- else -%}{{ part }}{%- endif -%}
+    {%- endfor -%}
+  </span></span>
+{%- endfor -%}

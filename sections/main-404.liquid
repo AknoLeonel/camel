@@ -1,0 +1,19 @@
+<section class="empty-state empty-state--page">
+  <div class="wrap">
+    {% render 'jewel-art', name: 'ring' %}
+    <p class="kicker">404</p>
+    <h1 class="title in">{% render 'title-lines', text: section.settings.title %}</h1>
+    <p>{{ 'templates.404.text' | t }}</p>
+    <a class="btn btn--gold" href="{{ routes.all_products_collection_url }}"><span>{{ 'general.view_collection' | t }}</span></a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Página no encontrada",
+  "class": "section-404",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Esta pieza|*no está aquí*" }
+  ]
+}
+{% endschema %}

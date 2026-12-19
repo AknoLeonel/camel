@@ -1,0 +1,70 @@
+{%- assign s = section.settings -%}
+<section class="faq" id="faq" aria-labelledby="FaqTitle-{{ section.id }}">
+  <div class="wrap faq__in">
+    <div class="sec-head">
+      {%- if s.kicker != blank -%}<p class="kicker reveal">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="title" id="FaqTitle-{{ section.id }}">{% render 'title-lines', text: s.title %}</h2>
+    </div>
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        <details class="reveal" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question | escape }}<i aria-hidden="true"></i></summary>
+          <div class="faq__a rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- if s.schema and section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | strip | json }} }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Preguntas frecuentes",
+  "class": "section-faq",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Preguntas frecuentes" },
+    { "type": "text", "id": "title", "label": "Título", "info": "| separa líneas, *cursiva dorada*.", "default": "Todo lo que|quieres *saber*" },
+    { "type": "checkbox", "id": "schema", "label": "Añadir datos estructurados FAQPage (SEO)", "default": true, "info": "Úsalo solo en una sección FAQ por página." }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Pregunta",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Pregunta", "default": "¿Enviáis a toda Europa?" },
+        { "type": "richtext", "id": "answer", "label": "Respuesta", "default": "<p>Sí. Enviamos desde España a toda Europa.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Preguntas frecuentes",
+      "blocks": [
+        { "type": "question", "settings": { "question": "¿Enviáis a toda Europa?", "answer": "<p>Sí. Enviamos desde España a toda Europa. El coste y el plazo de envío se calculan automáticamente en el checkout según tu país.</p>" } },
+        { "type": "question", "settings": { "question": "¿Cómo hago un pedido?", "answer": "<p>Añade tus piezas favoritas a la bolsa y pulsa «Finalizar compra». Eliges el envío, pagas de forma segura y recibes la confirmación por email al instante.</p>" } },
+        { "type": "question", "settings": { "question": "¿Las joyas se oscurecen con el agua?", "answer": "<p>Nuestras joyas son de acero inoxidable waterproof, pensadas para acompañarte en el día a día. Para conservar su brillo, sécalas después del contacto con el agua y guárdalas por separado.</p>" } },
+        { "type": "question", "settings": { "question": "¿Son aptas para pieles sensibles?", "answer": "<p>Sí. Todas nuestras joyas son de acero hipoalergénico.</p>" } },
+        { "type": "question", "settings": { "question": "¿Qué métodos de pago aceptáis?", "answer": "<p>Tarjeta, Apple Pay, Google Pay y los demás métodos que ves en el checkout. El pago es 100 % seguro.</p>" } },
+        { "type": "question", "settings": { "question": "¿Puedo hacer cambios o devoluciones?", "answer": "<p>Sí. Consulta nuestra política de devoluciones o escríbenos por WhatsApp y te ayudamos con tu cambio o devolución.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

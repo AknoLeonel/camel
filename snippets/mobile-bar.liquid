@@ -1,0 +1,15 @@
+{%- comment -%} Barra fija inferior en móvil: CTA + bolsa. {%- endcomment -%}
+<div class="mbar">
+  <a class="mbar__main" href="{{ settings.mobile_bar_link | default: routes.all_products_collection_url }}">{%- if settings.mobile_bar_label != blank -%}{{ settings.mobile_bar_label }}{%- else -%}{{ 'general.view_collection' | t }}{%- endif -%}</a>
+  {%- if settings.cart_type == 'drawer' -%}
+    <button class="mbar__bag" type="button" data-open-bag aria-label="{{ 'general.bag_open' | t: count: cart.item_count }}">
+      {% render 'icon-bag' %}<span>{{ 'general.bag' | t }}</span>
+      <span class="bag-count{% if cart.item_count > 0 %} has{% endif %}" data-bag-count>{{ cart.item_count }}</span>
+    </button>
+  {%- else -%}
+    <a class="mbar__bag" href="{{ routes.cart_url }}" aria-label="{{ 'general.bag_open' | t: count: cart.item_count }}">
+      {% render 'icon-bag' %}<span>{{ 'general.bag' | t }}</span>
+      <span class="bag-count{% if cart.item_count > 0 %} has{% endif %}" data-bag-count>{{ cart.item_count }}</span>
+    </a>
+  {%- endif -%}
+</div>

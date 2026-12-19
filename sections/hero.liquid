@@ -1,0 +1,161 @@
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+  if p != blank and p.compare_at_price > p.price
+    assign saving = p.compare_at_price | minus: p.price | times: 100.0 | divided_by: p.compare_at_price | round
+  endif
+-%}
+<section class="hero" aria-labelledby="HeroTitle-{{ section.id }}" data-hero-section>
+  <div class="hero__in">
+    {%- if s.kicker != blank -%}
+      <p class="kicker hero__kicker" data-hero style="--hd:0s">{{ s.kicker | escape }}</p>
+    {%- endif -%}
+    <h1 class="hero__title" id="HeroTitle-{{ section.id }}">{% render 'title-lines', text: s.title %}</h1>
+
+    <div class="hero__art{% if s.image != blank %} hero__art--photo{% endif %}" aria-hidden="true">
+      <div class="arch">
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 1000 | image_tag: class: 'arch__img', widths: '400, 600, 800, 1000', sizes: '(min-width: 1100px) 430px, (min-width: 768px) 340px, 74vw', preload: true, loading: 'eager', fetchpriority: 'high', alt: '' }}
+        {%- else -%}
+          <svg class="arch__svg" viewBox="0 0 400 480">
+            <defs>
+              <mask id="hoopMask-{{ section.id }}" maskUnits="userSpaceOnUse">
+                <g fill="none" stroke="#fff" stroke-width="9">
+                  <ellipse cx="158" cy="272" rx="40" ry="66"/>
+                  <ellipse cx="244" cy="272" rx="40" ry="66"/>
+                </g>
+              </mask>
+              <linearGradient id="gSweep-{{ section.id }}" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#fff" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="arch__logo" data-parallax="-0.05" data-parallax-m="4">
+              <g class="knot__strands knot__strands--hero" transform="translate(138 62) scale(.52)">
+                <use href="#knot-strand" width="240" height="150"/>
+                <use href="#knot-strand" width="240" height="150" transform="matrix(1.06 0 0 1.07 -7.8 -5.6)"/>
+                <use href="#knot-strand" width="240" height="150" transform="matrix(.94 0 0 .93 7.8 5.6)"/>
+                <use href="#knot-strand" width="240" height="150" transform="translate(3 3.6)"/>
+              </g>
+              <text class="arch__word" x="200" y="166" text-anchor="middle">CAMEL</text>
+              <text class="arch__sub" x="200" y="183" text-anchor="middle">JOYERÍA</text>
+            </g>
+            <g class="arch__plinth" data-parallax="0.035" data-parallax-m="2">
+              <ellipse cx="200" cy="428" rx="132" ry="7" fill="#2a211a" opacity=".08"/>
+              <path d="M104 334h192l22 20H82z" fill="url(#gPlinthTop)"/>
+              <path d="M82 354h236v72H82z" fill="url(#gPlinthFront)"/>
+              <path d="M82 354h236" stroke="#fff" stroke-opacity=".9"/>
+              <g fill="none" stroke="#b9a487" stroke-opacity=".35" stroke-width=".8">
+                <path d="M90 370c30 8 44-4 70 6s40 18 70 10 50-10 84-2"/>
+                <path d="M110 408c20-10 44-6 60-14M230 418c16-8 40-6 64-16"/>
+                <path d="M130 340c22 4 40 0 66 4s50 2 76 6"/>
+              </g>
+            </g>
+            <g class="arch__jewel" data-parallax="0.06" data-parallax-m="7">
+              <ellipse cx="200" cy="341" rx="86" ry="4" fill="#2a211a" opacity=".12"/>
+              <g fill="none" stroke-linecap="round">
+                <g stroke="url(#gGold)" stroke-width="7.5">
+                  <ellipse cx="158" cy="272" rx="40" ry="66"/>
+                  <ellipse cx="244" cy="272" rx="40" ry="66"/>
+                </g>
+                <g stroke="#fff" stroke-opacity=".5" stroke-width="7.5" stroke-dasharray=".8 3.6">
+                  <ellipse cx="158" cy="272" rx="40" ry="66"/>
+                  <ellipse cx="244" cy="272" rx="40" ry="66"/>
+                </g>
+                <g stroke="#8a6a2e" stroke-opacity=".18" stroke-width="7.5" stroke-dasharray=".8 3.6" stroke-dashoffset="2.2">
+                  <ellipse cx="158" cy="272" rx="40" ry="66"/>
+                  <ellipse cx="244" cy="272" rx="40" ry="66"/>
+                </g>
+                <path d="M158 206c-6-12 4-22 11-17" stroke="url(#gGold)" stroke-width="2.2"/>
+                <path d="M244 206c-6-12 4-22 11-17" stroke="url(#gGold)" stroke-width="2.2"/>
+              </g>
+              <g mask="url(#hoopMask-{{ section.id }})"><rect class="sweep" x="60" y="190" width="40" height="170" fill="url(#gSweep-{{ section.id }})"/></g>
+            </g>
+          </svg>
+        {%- endif -%}
+      </div>
+      <span class="arch__line"></span>
+    </div>
+
+    {%- if s.text != blank -%}
+      <div class="hero__lead" data-hero style="--hd:.3s">{{ s.text }}</div>
+    {%- endif -%}
+    <div class="hero__cta" data-hero style="--hd:.42s">
+      {%- if s.button_label != blank -%}
+        <a class="btn btn--gold" href="{{ s.button_link | default: routes.all_products_collection_url }}"><span>{{ s.button_label | escape }}</span></a>
+      {%- endif -%}
+      {%- if s.button_2_label != blank -%}
+        {%- if s.button_2_link != blank -%}
+          {%- assign b2 = s.button_2_link -%}
+        {%- else -%}
+          {%- capture b2 -%}{% render 'whatsapp-link', text: s.whatsapp_text %}{%- endcapture -%}
+        {%- endif -%}
+        <a class="btn btn--line" href="{{ b2 }}"{% if b2 contains 'wa.me' %} target="_blank" rel="noopener"{% endif %}>
+          {%- if b2 contains 'wa.me' %}{% render 'icon-whatsapp' %}{% endif -%}
+          <span>{{ s.button_2_label | escape }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if p != blank -%}
+      <a class="pick" href="{{ p.url }}" data-hero style="--hd:.6s">
+        <span class="pick__img">
+          {%- if p.featured_media -%}
+            {{ p.featured_media | image_url: width: 240 | image_tag: widths: '120, 180, 240', sizes: '68px', alt: '', loading: 'eager' }}
+          {%- else -%}
+            {%- capture art -%}{% render 'art-key', type: p.product_type, fallback: p.title %}{%- endcapture -%}
+            {% render 'jewel-art', name: art %}
+          {%- endif -%}
+        </span>
+        <span class="pick__txt">
+          <span class="pick__k">{{ s.product_kicker | escape }}{% if saving %} · {{ 'products.sale_badge' | t: percent: saving }}{% endif %}</span>
+          <span class="pick__n">{{ p.title }}</span>
+          <span class="pick__p">{{ p.price | money }}{% if p.compare_at_price > p.price %} <s>{{ p.compare_at_price | money }}</s>{% endif %}</span>
+        </span>
+      </a>
+    {%- elsif request.design_mode -%}
+      <p class="pick pick--hint" data-hero style="--hd:.6s"><span class="pick__txt"><span class="pick__k">{{ s.product_kicker | escape }}</span><span class="pick__n">Elige un producto destacado en los ajustes de esta sección</span></span></p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero (arco y peana)",
+  "class": "section-hero",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Tu estilo, tu esencia CAMEL" },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "info": "Usa | para separar líneas y *asteriscos* para la palabra en cursiva dorada.",
+      "default": "Joyas de acero|que *brillan*|contigo"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texto",
+      "default": "<p>Joyas <strong>waterproof</strong> e <strong>hipoalergénicas</strong>, además de bolsos, gafas y relojes para tu día a día. Envíos desde España a toda Europa.</p>"
+    },
+    { "type": "header", "content": "Arco" },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Foto en el arco (opcional)",
+      "info": "Si se deja vacío, se muestra la ilustración: argollas doradas sobre peana con el logotipo grabado. Recomendado 800×960 px."
+    },
+    { "type": "header", "content": "Botones" },
+    { "type": "text", "id": "button_label", "label": "Botón principal", "default": "Ver colección" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón principal" },
+    { "type": "text", "id": "button_2_label", "label": "Botón secundario", "default": "Pedir por WhatsApp" },
+    { "type": "url", "id": "button_2_link", "label": "Enlace del botón secundario", "info": "Vacío = WhatsApp con el mensaje de abajo." },
+    { "type": "text", "id": "whatsapp_text", "label": "Mensaje de WhatsApp", "default": "¡Hola Camel! Me gustaría ver vuestras joyas." },
+    { "type": "header", "content": "Producto destacado" },
+    { "type": "product", "id": "product", "label": "Producto (ficha flotante)" },
+    { "type": "text", "id": "product_kicker", "label": "Etiqueta", "default": "Novedad" }
+  ],
+  "presets": [{ "name": "Hero (arco y peana)" }]
+}
+{% endschema %}

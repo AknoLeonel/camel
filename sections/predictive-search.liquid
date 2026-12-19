@@ -1,0 +1,43 @@
+{%- comment -%} Resultados de la búsqueda predictiva (/search/suggest?section_id=predictive-search). {%- endcomment -%}
+{%- if predictive_search.performed -%}
+  <div class="psearch__inner" data-predictive-results>
+    {%- if predictive_search.resources.products.size > 0 -%}
+      <p class="kicker">{{ 'general.search.products' | t }}</p>
+      <ul class="psearch__list">
+        {%- for product in predictive_search.resources.products -%}
+          {%- capture art -%}{% render 'art-key', type: product.product_type, fallback: product.title %}{%- endcapture -%}
+          <li role="option">
+            <a href="{{ product.url }}" class="psearch__item">
+              <span class="psearch__thumb">
+                {%- if product.featured_media -%}
+                  {{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+                {%- else -%}
+                  {% render 'jewel-art', name: art %}
+                {%- endif -%}
+              </span>
+              <span class="psearch__txt">
+                <span class="psearch__name">{{ product.title }}</span>
+                <span class="psearch__price">{{ product.price | money }}{% if product.compare_at_price > product.price %} <s>{{ product.compare_at_price | money }}</s>{% endif %}</span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if predictive_search.resources.collections.size > 0 or predictive_search.resources.pages.size > 0 -%}
+      <p class="kicker">{{ 'general.search.suggestions' | t }}</p>
+      <ul class="psearch__links">
+        {%- for collection in predictive_search.resources.collections -%}
+          <li role="option"><a href="{{ collection.url }}">{{ collection.title }}</a></li>
+        {%- endfor -%}
+        {%- for page in predictive_search.resources.pages -%}
+          <li role="option"><a href="{{ page.url }}">{{ page.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if predictive_search.resources.products.size == 0 and predictive_search.resources.collections.size == 0 and predictive_search.resources.pages.size == 0 -%}
+      <p class="psearch__empty">{{ 'general.search.no_results' | t: terms: predictive_search.terms }}</p>
+    {%- endif -%}
+    <a class="psearch__all" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last">{{ 'general.search.view_all' | t: terms: predictive_search.terms }} {% render 'icon-arrow' %}</a>
+  </div>
+{%- endif -%}

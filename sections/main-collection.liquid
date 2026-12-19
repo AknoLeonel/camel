@@ -1,0 +1,65 @@
+{%- assign s = section.settings -%}
+{%- capture art -%}{% render 'art-key', type: collection.title %}{%- endcapture -%}
+<section class="plp" data-section-id="{{ section.id }}">
+  <header class="plp__head{% if s.show_image and collection.image %} plp__head--image{% endif %}">
+    <div class="wrap plp__head-in">
+      <div class="plp__copy">
+        <nav class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}">
+          <ol>
+            <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+            <li><a href="{{ routes.collections_url }}">{{ 'collections.all_collections' | t }}</a></li>
+            <li aria-current="page">{{ collection.title }}</li>
+          </ol>
+        </nav>
+        <p class="kicker">{{ 'collections.kicker' | t }}</p>
+        <h1 class="title in"><span class="ln"><span>{{ collection.title }}</span></span></h1>
+        {%- if s.show_description and collection.description != blank -%}
+          <div class="plp__desc rte">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+      <div class="plp__art" aria-hidden="true">
+        {%- if s.show_image and collection.image -%}
+          {{ collection.image | image_url: width: 900 | image_tag: widths: '400, 600, 900', sizes: '(min-width: 768px) 320px, 60vw', loading: 'eager', alt: '' }}
+        {%- else -%}
+          {% render 'jewel-art', name: art %}
+        {%- endif -%}
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap plp__body">
+    {%- paginate collection.products by s.per_page -%}
+      {% render 'facets', results: collection, clear_url: collection.url, count: collection.products_count %}
+
+      {%- if collection.products.size > 0 -%}
+        <ul class="grid grid--plp" id="ProductGrid">
+          {%- for product in collection.products -%}
+            {%- assign lazy_img = true -%}
+            {%- if forloop.index <= 4 -%}{%- assign lazy_img = false -%}{%- endif -%}
+            {% render 'product-card', product: product, index: forloop.index0, lazy: lazy_img %}
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <div class="empty-state">
+          {% render 'jewel-art', name: art %}
+          <p>{{ 'collections.empty' | t }}</p>
+          <a class="btn btn--line" href="{{ collection.url }}"><span>{{ 'collections.filters.clear' | t }}</span></a>
+        </div>
+      {%- endif -%}
+
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Colección",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Productos por página", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "checkbox", "id": "show_description", "label": "Mostrar descripción", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "Mostrar imagen de la colección (si no, ilustración)", "default": true }
+  ]
+}
+{% endschema %}

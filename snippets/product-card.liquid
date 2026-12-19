@@ -1,0 +1,95 @@
+{%- comment -%}
+  Tarjeta de producto (rejilla).
+  Parámetros:
+  - product (obligatorio)
+  - index: posición (escalona la animación de entrada)
+  - lazy: false para la primera fila (por defecto lazy)
+  - quick_add: false para ocultar el botón "+" (por defecto visible)
+  - heading_tag: 'h3' por defecto
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign idx = index | default: 0
+  assign d = idx | modulo: 4
+  assign tag = heading_tag | default: 'h3'
+  assign img = product.featured_media.preview_image
+  assign img2 = product.media[1].preview_image
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+    assign saving = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+  assign loading = 'lazy'
+  if lazy == false
+    assign loading = 'eager'
+  endif
+  assign style = settings.card_image_style | default: 'framed'
+-%}
+{%- capture art -%}{% render 'art-key', type: product.product_type, fallback: product.title %}{%- endcapture -%}
+<li
+  class="card reveal"
+  style="--d:{{ d }}"
+  data-card
+  data-type="{{ product.product_type | handleize }}"
+  data-cols="{{ product.collections | map: 'handle' | join: ' ' }}"
+>
+  <div class="card__frame">
+    <a
+      class="card__media{% if img %} has-photo card__media--{{ style }}{% endif %}{% if img2 %} has-hover{% endif %}"
+      href="{{ product.url }}"
+      tabindex="-1"
+      aria-hidden="true"
+      {% if img %}data-fly-src="{{ img | image_url: width: 160 }}"{% endif %}
+    >
+      {%- if img -%}
+        {%- if style == 'framed' -%}
+          <span class="ph">
+            {{- img | image_url: width: 600 | image_tag: loading: loading, widths: '200, 300, 400, 600', sizes: '(min-width: 1100px) 220px, 40vw', alt: product.title, class: 'ph__img' -}}
+            {%- if img2 -%}
+              {{- img2 | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200, 300, 400, 600', sizes: '(min-width: 1100px) 220px, 40vw', alt: '', class: 'ph__img ph__img--2' -}}
+            {%- endif -%}
+          </span>
+        {%- else -%}
+          {{- img | image_url: width: 900 | image_tag: loading: loading, widths: '300, 450, 600, 900', sizes: '(min-width: 1100px) 280px, (min-width: 768px) 30vw, 46vw', alt: product.title, class: 'card__img' -}}
+          {%- if img2 -%}
+            {{- img2 | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 1100px) 280px, (min-width: 768px) 30vw, 46vw', alt: '', class: 'card__img card__img--2' -}}
+          {%- endif -%}
+        {%- endif -%}
+      {%- else -%}
+        {% render 'jewel-art', name: art %}
+      {%- endif -%}
+      <span class="card__qv">{{ 'products.view' | t }}</span>
+    </a>
+
+    {%- if product.available == false -%}
+      <span class="badge badge--muted">{{ 'products.sold_out' | t }}</span>
+    {%- elsif on_sale -%}
+      <span class="badge">{{ 'products.sale_badge' | t: percent: saving }}</span>
+    {%- endif -%}
+
+    {%- unless quick_add == false -%}
+      {%- if product.available and product.has_only_default_variant -%}
+        <button
+          class="card__add"
+          type="button"
+          data-quick-add="{{ variant.id }}"
+          data-title="{{ product.title | escape }}"
+          aria-label="{{ 'products.add_named' | t: title: product.title }}"
+        >
+          {% render 'icon-plus' %}
+        </button>
+      {%- elsif product.available -%}
+        <a class="card__add" href="{{ product.url }}" aria-label="{{ 'products.choose_options_named' | t: title: product.title }}">
+          {% render 'icon-arrow' %}
+        </a>
+      {%- endif -%}
+    {%- endunless -%}
+  </div>
+  <div class="card__body">
+    {%- if product.product_type != blank -%}
+      <p class="card__cat">{{ product.product_type }}</p>
+    {%- endif -%}
+    <{{ tag }} class="card__name"><a href="{{ product.url }}">{{ product.title }}</a></{{ tag }}>
+    <div class="card__price">{% render 'price', product: product %}</div>
+  </div>
+</li>

@@ -1,0 +1,51 @@
+{%- assign s = section.settings -%}
+<section class="contact contact--form">
+  <div class="wrap wrap--narrow">
+    <div class="contact__in">
+      {% render 'logo-camel', variant: 'knot', class: 'knot--contact' %}
+      {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="title in">{% render 'title-lines', text: s.title %}</h2>
+      {%- if s.text != blank -%}<div class="contact__lead rte">{{ s.text }}</div>{%- endif -%}
+    </div>
+
+    {%- form 'contact', id: 'ContactForm', class: 'cform' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="form-msg form-msg--ok" role="status" tabindex="-1" autofocus>{{ 'contact.success' | t }}</p>
+      {%- elsif form.errors -%}
+        <div class="form-msg form-msg--error" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+      <div class="cform__row">
+        <label class="field">
+          <span>{{ 'contact.name' | t }}</span>
+          <input type="text" name="contact[{{ 'contact.name' | t }}]" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" autocomplete="name">
+        </label>
+        <label class="field">
+          <span>{{ 'contact.email' | t }} *</span>
+          <input type="email" name="contact[email]" required value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" autocomplete="email" spellcheck="false" autocapitalize="off">
+        </label>
+      </div>
+      <label class="field">
+        <span>{{ 'contact.phone' | t }}</span>
+        <input type="tel" name="contact[{{ 'contact.phone' | t }}]" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}" autocomplete="tel" pattern="[0-9\-\+\s]*">
+      </label>
+      <label class="field">
+        <span>{{ 'contact.message' | t }}</span>
+        <textarea name="contact[body]" rows="6">{{ form.body }}</textarea>
+      </label>
+      <button class="btn btn--gold btn--lg" type="submit"><span>{{ 'contact.send' | t }}</span></button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Formulario de contacto",
+  "class": "section-contact-form",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Contacto" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Hablemos de|tu *próxima joya*" },
+    { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Escríbenos y te respondemos lo antes posible. También puedes hablar con nosotras por WhatsApp.</p>" }
+  ],
+  "presets": [{ "name": "Formulario de contacto" }]
+}
+{% endschema %}

@@ -1,0 +1,32 @@
+<article class="page-main article">
+  <div class="wrap wrap--narrow">
+    <nav class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}">
+      <ol>
+        <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+        <li><a href="{{ blog.url }}">{{ blog.title }}</a></li>
+        <li aria-current="page">{{ article.title }}</li>
+      </ol>
+    </nav>
+    <p class="kicker">{{ article.published_at | time_tag: format: 'date' }}</p>
+    <h1 class="title in"><span class="ln"><span>{{ article.title }}</span></span></h1>
+    {%- if article.image -%}
+      <div class="article__media">
+        {{ article.image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 820px, 100vw', loading: 'eager', alt: article.image.alt }}
+      </div>
+    {%- endif -%}
+    <div class="rte page-main__body">{{ article.content }}</div>
+    {%- if article.tags.size > 0 -%}
+      <ul class="article__tags">{%- for tag in article.tags -%}<li class="pill">{{ tag }}</li>{%- endfor -%}</ul>
+    {%- endif -%}
+    <a class="btn btn--line" href="{{ blog.url }}"><span>{{ 'blogs.back' | t }}</span></a>
+  </div>
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Artículo",
+  "class": "section-main-article",
+  "settings": []
+}
+{% endschema %}

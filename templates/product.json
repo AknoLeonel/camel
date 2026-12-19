@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_dynamic_checkout": true
+      },
+      "blocks": {
+        "features": {
+          "type": "features",
+          "settings": {
+            "items": "Acero inoxidable, Waterproof, Hipoalergénica"
+          }
+        },
+        "description": {
+          "type": "accordion",
+          "settings": {
+            "title": "Descripción",
+            "icon": "none",
+            "source": "description",
+            "open": true
+          }
+        },
+        "material": {
+          "type": "accordion",
+          "settings": {
+            "title": "Material",
+            "icon": "diamond",
+            "source": "custom",
+            "content": "<p>Acero inoxidable de alta calidad: <strong>waterproof</strong>, <strong>hipoalergénico</strong> y resistente. Acabado dorado que conserva su brillo con unos cuidados sencillos.</p>",
+            "open": false
+          }
+        },
+        "care": {
+          "type": "accordion",
+          "settings": {
+            "title": "Cuidados",
+            "icon": "clean",
+            "source": "custom",
+            "content": "<p>Sécala después del contacto con el agua, aplica perfume y cremas antes de ponértela y guárdala por separado. Limpieza con agua tibia, jabón neutro y un paño suave.</p>",
+            "open": false
+          }
+        },
+        "shipping": {
+          "type": "accordion",
+          "settings": {
+            "title": "Envíos y devoluciones",
+            "icon": "truck",
+            "source": "custom",
+            "content": "<p>Enviamos desde España a toda Europa. El coste y el plazo se calculan en el checkout según tu país. Consulta nuestra política de devoluciones en el pie de página.</p>",
+            "open": false
+          }
+        },
+        "whatsapp": {
+          "type": "whatsapp",
+          "settings": {
+            "label": "Preguntar por esta pieza en WhatsApp"
+          }
+        }
+      },
+      "block_order": [
+        "features",
+        "description",
+        "material",
+        "care",
+        "shipping",
+        "whatsapp"
+      ]
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "kicker": "También te gustará",
+        "title": "Combínalo|con *estilo*",
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

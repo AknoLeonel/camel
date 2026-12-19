@@ -1,0 +1,28 @@
+{
+  "settings_schema": {
+    "logo": {
+      "name": "Logotipo e intro"
+    },
+    "colors": {
+      "name": "Colores"
+    },
+    "typography": {
+      "name": "Tipografía"
+    },
+    "products": {
+      "name": "Tarjetas de producto"
+    },
+    "cart": {
+      "name": "Bolsa (carrito)"
+    },
+    "contact": {
+      "name": "Contacto"
+    },
+    "social": {
+      "name": "Redes sociales"
+    },
+    "seo": {
+      "name": "SEO y compartir"
+    }
+  }
+}

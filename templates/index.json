@@ -1,0 +1,333 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "kicker": "Tu estilo, tu esencia CAMEL",
+        "title": "Joyas de acero|que *brillan*|contigo",
+        "text": "<p>Joyas <strong>waterproof</strong> e <strong>hipoalergénicas</strong>, además de bolsos, gafas y relojes para tu día a día. Envíos desde España a toda Europa.</p>",
+        "button_label": "Ver colección",
+        "button_link": "shopify://collections/all",
+        "button_2_label": "Pedir por WhatsApp",
+        "whatsapp_text": "¡Hola Camel! Me gustaría ver vuestras joyas.",
+        "product_kicker": "Novedad"
+      }
+    },
+    "promises": {
+      "type": "promises",
+      "settings": {
+        "label": "Nuestras promesas"
+      },
+      "blocks": {
+        "promise_1": {
+          "type": "promise",
+          "settings": {
+            "icon": "drop",
+            "title": "Waterproof",
+            "text": "Para el día a día"
+          }
+        },
+        "promise_2": {
+          "type": "promise",
+          "settings": {
+            "icon": "shield",
+            "title": "Hipoalergénicas",
+            "text": "Pieles sensibles"
+          }
+        },
+        "promise_3": {
+          "type": "promise",
+          "settings": {
+            "icon": "diamond",
+            "title": "Acero inoxidable",
+            "text": "Brillo que dura"
+          }
+        },
+        "promise_4": {
+          "type": "promise",
+          "settings": {
+            "icon": "globe",
+            "title": "Envíos a toda Europa",
+            "text": "Desde España"
+          }
+        }
+      },
+      "block_order": [
+        "promise_1",
+        "promise_2",
+        "promise_3",
+        "promise_4"
+      ]
+    },
+    "categories": {
+      "type": "category-carousel",
+      "settings": {
+        "kicker": "Categorías",
+        "title": "Encuentra|tu *esencia*",
+        "aside": "Joyas, bolsos, gafas y relojes. Desliza y elige por dónde empezar."
+      },
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "title": "Pendientes",
+            "art": "hoops"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "title": "Collares",
+            "art": "necklace"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "title": "Anillos",
+            "art": "ring"
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "title": "Pulseras",
+            "art": "tennis"
+          }
+        },
+        "category_5": {
+          "type": "category",
+          "settings": {
+            "title": "Bolsos",
+            "art": "bag"
+          }
+        },
+        "category_6": {
+          "type": "category",
+          "settings": {
+            "title": "Gafas",
+            "art": "glasses"
+          }
+        },
+        "category_7": {
+          "type": "category",
+          "settings": {
+            "title": "Relojes",
+            "art": "watch"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4",
+        "category_5",
+        "category_6",
+        "category_7"
+      ]
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "kicker": "Colección",
+        "title": "Piezas para|cada *momento*",
+        "limit": 12,
+        "chips": "type",
+        "button_label": "Ver toda la colección"
+      }
+    },
+    "gift": {
+      "type": "gift-editorial",
+      "settings": {
+        "kicker": "Para regalar",
+        "title": "Un detalle|que *se recuerda*",
+        "text": "<p>Un anillo para celebrar, un collar para decir «te pienso», unos pendientes para estrenar. Cuéntanos para quién es y te ayudamos a elegir la pieza perfecta.</p>",
+        "button_label": "Preparar un regalo",
+        "whatsapp_text": "¡Hola Camel! Quiero preparar un regalo. ¿Me ayudáis a elegir?",
+        "note": "Te asesoramos por WhatsApp"
+      }
+    },
+    "why": {
+      "type": "why-steel",
+      "settings": {
+        "kicker": "Nosotros · Por qué acero",
+        "title": "Elegimos el acero|para que *no te lo quites*",
+        "aside": "En Camel creemos que una joya bonita tiene que poder vivir contigo: en el trabajo, en la playa y en cada plan. Por eso trabajamos con acero inoxidable."
+      },
+      "blocks": {
+        "reason_1": {
+          "type": "reason",
+          "settings": {
+            "title": "Waterproof",
+            "text": "Joyas pensadas para el día a día, que te acompañan también cuando hay agua de por medio."
+          }
+        },
+        "reason_2": {
+          "type": "reason",
+          "settings": {
+            "title": "Hipoalergénicas",
+            "text": "Acero hipoalergénico para que las lleves con comodidad, también si tienes la piel sensible."
+          }
+        },
+        "reason_3": {
+          "type": "reason",
+          "settings": {
+            "title": "Hechas para durar",
+            "text": "El acero inoxidable es resistente y conserva su acabado con unos cuidados sencillos."
+          }
+        }
+      },
+      "block_order": [
+        "reason_1",
+        "reason_2",
+        "reason_3"
+      ]
+    },
+    "tiktok": {
+      "type": "tiktok-band",
+      "settings": {
+        "kicker": "Síguenos en TikTok",
+        "handle": "cameljoyeria",
+        "followers": 614,
+        "followers_label": "seguidores",
+        "bio": "Joyas waterproof & hipoalergénicas · Gafas y relojes para tu día a día · Tu estilo, tu esencia CAMEL.",
+        "button_label": "Seguir en TikTok",
+        "button_2_label": "Ver en TikTok Shop",
+        "button_2_link": "https://bit.ly/mitiendacamel",
+        "instagram_text": "También en Instagram:",
+        "phone_label": "Lo más visto"
+      }
+    },
+    "care": {
+      "type": "care-tips",
+      "settings": {
+        "kicker": "Cuidados",
+        "title": "Brillo que|*se cuida* fácil"
+      },
+      "blocks": {
+        "tip_1": {
+          "type": "tip",
+          "settings": {
+            "icon": "dry",
+            "title": "Sécalas después del agua",
+            "text": "Son waterproof, pero secarlas con un paño suave mantiene el brillo como el primer día."
+          }
+        },
+        "tip_2": {
+          "type": "tip",
+          "settings": {
+            "icon": "perfume",
+            "title": "Primero perfume y crema",
+            "text": "Aplica perfume, cremas y lacas antes de ponerte las joyas y déjalos secar."
+          }
+        },
+        "tip_3": {
+          "type": "tip",
+          "settings": {
+            "icon": "box",
+            "title": "Guárdalas por separado",
+            "text": "En su bolsita o en un joyero con compartimentos, para evitar roces y arañazos."
+          }
+        },
+        "tip_4": {
+          "type": "tip",
+          "settings": {
+            "icon": "clean",
+            "title": "Limpieza suave",
+            "text": "Agua tibia, un poco de jabón neutro y un paño de microfibra. Nada de productos abrasivos."
+          }
+        }
+      },
+      "block_order": [
+        "tip_1",
+        "tip_2",
+        "tip_3",
+        "tip_4"
+      ]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "kicker": "Preguntas frecuentes",
+        "title": "Todo lo que|quieres *saber*",
+        "schema": true
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Enviáis a toda Europa?",
+            "answer": "<p>Sí. Enviamos desde España a toda Europa. El coste y el plazo de envío se calculan automáticamente en el checkout según tu país.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo hago un pedido?",
+            "answer": "<p>Añade tus piezas favoritas a la bolsa y pulsa «Finalizar compra». Eliges el envío, pagas de forma segura y recibes la confirmación por email al instante.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "¿Las joyas se oscurecen con el agua?",
+            "answer": "<p>Nuestras joyas son de acero inoxidable waterproof, pensadas para acompañarte en el día a día. Para conservar su brillo, sécalas después del contacto con el agua y guárdalas por separado.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Son aptas para pieles sensibles?",
+            "answer": "<p>Sí. Todas nuestras joyas son de acero hipoalergénico.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué métodos de pago aceptáis?",
+            "answer": "<p>Tarjeta, Apple Pay, Google Pay y los demás métodos que ves en el checkout. El pago es 100 % seguro.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo hacer cambios o devoluciones?",
+            "answer": "<p>Sí. Consulta nuestra política de devoluciones o escríbenos por WhatsApp y te ayudamos con tu cambio o devolución.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ]
+    },
+    "contact": {
+      "type": "contact-cta",
+      "settings": {
+        "kicker": "Contacto",
+        "title": "Hablemos de|tu *próxima joya*",
+        "text": "Te respondemos personalmente por WhatsApp. Envíos desde España a toda Europa.",
+        "button_label": "Escribir por WhatsApp",
+        "whatsapp_text": "¡Hola Camel! Me gustaría hacer una consulta.",
+        "phone_display": "+34 684 76 50 61"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "promises",
+    "categories",
+    "featured",
+    "gift",
+    "why",
+    "tiktok",
+    "care",
+    "faq",
+    "contact"
+  ]
+}

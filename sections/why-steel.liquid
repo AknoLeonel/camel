@@ -1,0 +1,53 @@
+{%- assign s = section.settings -%}
+{%- assign numerals = 'I,II,III,IV,V,VI' | split: ',' -%}
+<section class="why" id="nosotros" aria-labelledby="WhyTitle-{{ section.id }}">
+  <div class="wrap">
+    <div class="sec-head">
+      {%- if s.kicker != blank -%}<p class="kicker reveal">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="title" id="WhyTitle-{{ section.id }}">{% render 'title-lines', text: s.title %}</h2>
+      {%- if s.aside != blank -%}<p class="sec-head__aside reveal">{{ s.aside | escape }}</p>{%- endif -%}
+    </div>
+    <ol class="why__list">
+      {%- for block in section.blocks -%}
+        <li class="reveal" style="--d:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <span class="why__n">{{ numerals[forloop.index0] }}</span>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Nosotros: por qué acero",
+  "class": "section-why",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Nosotros · Por qué acero" },
+    { "type": "text", "id": "title", "label": "Título", "info": "| separa líneas, *cursiva dorada*.", "default": "Elegimos el acero|para que *no te lo quites*" },
+    { "type": "textarea", "id": "aside", "label": "Texto lateral", "default": "En Camel creemos que una joya bonita tiene que poder vivir contigo: en el trabajo, en la playa y en cada plan. Por eso trabajamos con acero inoxidable." }
+  ],
+  "blocks": [
+    {
+      "type": "reason",
+      "name": "Motivo",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título", "default": "Waterproof" },
+        { "type": "textarea", "id": "text", "label": "Texto", "default": "Joyas pensadas para el día a día." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nosotros: por qué acero",
+      "blocks": [
+        { "type": "reason", "settings": { "title": "Waterproof", "text": "Joyas pensadas para el día a día, que te acompañan también cuando hay agua de por medio." } },
+        { "type": "reason", "settings": { "title": "Hipoalergénicas", "text": "Acero hipoalergénico para que las lleves con comodidad, también si tienes la piel sensible." } },
+        { "type": "reason", "settings": { "title": "Hechas para durar", "text": "El acero inoxidable es resistente y conserva su acabado con unos cuidados sencillos." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

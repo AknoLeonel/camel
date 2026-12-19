@@ -1,0 +1,98 @@
+{%- liquid
+  assign s = section.settings
+-%}
+<section class="cats" id="categorias" aria-labelledby="CatsTitle-{{ section.id }}">
+  <div class="wrap">
+    <div class="sec-head">
+      {%- if s.kicker != blank -%}<p class="kicker reveal">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="title" id="CatsTitle-{{ section.id }}">{% render 'title-lines', text: s.title %}</h2>
+      {%- if s.aside != blank -%}<p class="sec-head__aside reveal">{{ s.aside | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+  <div class="rail" data-rail tabindex="0" aria-label="{{ 'sections.categories.rail_label' | t }}">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign c = block.settings.collection
+        assign name = block.settings.title | default: c.title
+        if name == blank
+          assign name = 'sections.categories.placeholder' | t
+        endif
+        assign url = c.url | default: block.settings.link | default: routes.collections_url
+        assign img = block.settings.image
+        if img == blank and block.settings.use_collection_image and c != blank
+          assign img = c.image
+        endif
+      -%}
+      {%- capture num -%}{%- if forloop.index < 10 -%}0{%- endif -%}{{ forloop.index }}{%- endcapture -%}
+      <a class="tile reveal" href="{{ url }}" style="--d:{{ forloop.index0 | at_most: 6 }}" {{ block.shopify_attributes }}>
+        <span class="tile__media{% if img %} has-photo{% endif %}">
+          {%- if img -%}
+            {{ img | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 1100px) 270px, (min-width: 768px) 250px, 62vw', alt: '' }}
+          {%- else -%}
+            {% render 'jewel-art', name: block.settings.art %}
+          {%- endif -%}
+        </span>
+        <span class="tile__foot"><span class="tile__num">{{ num }}</span><span class="tile__name">{{ name | escape }}</span></span>
+      </a>
+    {%- endfor -%}
+  </div>
+  <div class="rail-nav wrap" aria-hidden="true"><span class="rail-nav__bar"><i data-rail-progress></i></span></div>
+</section>
+
+{% schema %}
+{
+  "name": "Carrusel de categorías",
+  "class": "section-cats",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Categorías" },
+    { "type": "text", "id": "title", "label": "Título", "info": "| separa líneas, *cursiva dorada*.", "default": "Encuentra|tu *esencia*" },
+    { "type": "text", "id": "aside", "label": "Texto lateral", "default": "Joyas, bolsos, gafas y relojes. Desliza y elige por dónde empezar." }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Categoría",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Colección" },
+        { "type": "text", "id": "title", "label": "Nombre (opcional)", "info": "Vacío = nombre de la colección." },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "Ilustración (si no hay foto)",
+          "options": [
+            { "value": "hoops", "label": "Pendientes (argollas)" },
+            { "value": "huggies", "label": "Mini aros" },
+            { "value": "necklace", "label": "Collar con gota" },
+            { "value": "chain", "label": "Collar doble" },
+            { "value": "ring", "label": "Anillo solitario" },
+            { "value": "band", "label": "Anillo eternity" },
+            { "value": "tennis", "label": "Pulsera riviera" },
+            { "value": "bracelet", "label": "Pulsera de eslabones" },
+            { "value": "bag", "label": "Bolso" },
+            { "value": "glasses", "label": "Gafas" },
+            { "value": "watch", "label": "Reloj" }
+          ],
+          "default": "ring"
+        },
+        { "type": "image_picker", "id": "image", "label": "Foto (opcional)", "info": "Formato vertical 4:5. Sustituye la ilustración." },
+        { "type": "checkbox", "id": "use_collection_image", "label": "Usar la imagen de la colección si existe", "default": false },
+        { "type": "url", "id": "link", "label": "Enlace alternativo (si no hay colección)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Carrusel de categorías",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Pendientes", "art": "hoops" } },
+        { "type": "category", "settings": { "title": "Collares", "art": "necklace" } },
+        { "type": "category", "settings": { "title": "Anillos", "art": "ring" } },
+        { "type": "category", "settings": { "title": "Pulseras", "art": "tennis" } },
+        { "type": "category", "settings": { "title": "Bolsos", "art": "bag" } },
+        { "type": "category", "settings": { "title": "Gafas", "art": "glasses" } },
+        { "type": "category", "settings": { "title": "Relojes", "art": "watch" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

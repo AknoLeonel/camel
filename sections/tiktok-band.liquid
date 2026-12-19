@@ -1,0 +1,94 @@
+{%- liquid
+  assign s = section.settings
+  assign handle = s.handle | remove: '@' | strip
+  assign profile = s.profile_url | default: settings.social_tiktok_link
+  if profile == blank
+    assign profile = 'https://www.tiktok.com/@' | append: handle
+  endif
+-%}
+<section class="social" id="tiktok" aria-labelledby="SocialTitle-{{ section.id }}">
+  <div class="wrap social__in">
+    <div class="social__copy">
+      {%- if s.kicker != blank -%}<p class="kicker kicker--light reveal">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="title title--light" id="SocialTitle-{{ section.id }}">
+        <span class="ln"><span><em>@{{ handle | escape }}</em></span></span>
+      </h2>
+      {%- if s.followers > 0 -%}
+        <p class="social__stat reveal"><strong data-count="{{ s.followers }}">{{ s.followers }}</strong> <span>{{ s.followers_label | escape }}</span></p>
+      {%- endif -%}
+      {%- if s.bio != blank -%}<p class="social__bio reveal">{{ s.bio | escape }}</p>{%- endif -%}
+      <div class="social__cta reveal">
+        {%- if s.button_label != blank -%}
+          <a class="btn btn--gold" href="{{ profile }}" target="_blank" rel="noopener">{% render 'icon-tiktok' %}<span>{{ s.button_label | escape }}</span></a>
+        {%- endif -%}
+        {%- if s.button_2_label != blank and s.button_2_link != blank -%}
+          <a class="btn btn--line-light" href="{{ s.button_2_link }}" target="_blank" rel="noopener"><span>{{ s.button_2_label | escape }}</span></a>
+        {%- endif -%}
+      </div>
+      {%- if s.instagram_text != blank and settings.social_instagram_link != blank -%}
+        {%- assign ig_handle = settings.social_instagram_link | split: 'instagram.com/' | last | remove: '/' -%}
+        <p class="social__ig reveal">{{ s.instagram_text | escape }} <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">@{{ ig_handle }}</a></p>
+      {%- endif -%}
+    </div>
+
+    <div class="phone reveal" role="group" aria-label="{{ s.phone_label | escape }}">
+      <a class="phone__bar" href="{{ s.button_2_link | default: profile }}" target="_blank" rel="noopener"><span>{{ s.phone_label | escape }}</span>{% render 'icon-arrow' %}</a>
+      <div class="phone__grid">
+        {%- for i in (1..2) -%}
+          {%- if i == 1 -%}{%- assign p = s.product_1 -%}{%- else -%}{%- assign p = s.product_2 -%}{%- endif -%}
+          {%- if p != blank -%}
+            {%- capture art -%}{% render 'art-key', type: p.product_type, fallback: p.title %}{%- endcapture -%}
+            <a class="phone__item" href="{{ p.url }}">
+              <span class="phone__img">
+                {%- if p.featured_media -%}
+                  {{ p.featured_media | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '160px', alt: p.title }}
+                {%- else -%}
+                  {% render 'jewel-art', name: art %}
+                {%- endif -%}
+              </span>
+              <span class="phone__n">{{ p.title }}</span>
+              {%- if p.compare_at_price > p.price -%}
+                {%- assign saving = p.compare_at_price | minus: p.price | times: 100.0 | divided_by: p.compare_at_price | round -%}
+                <span class="phone__d">{{ 'sections.tiktok.discount' | t: percent: saving }}</span>
+              {%- else -%}
+                <span class="phone__d">{{ p.product_type }}</span>
+              {%- endif -%}
+              <span class="phone__p">{{ p.price | money }}</span>
+            </a>
+          {%- else -%}
+            <span class="phone__item phone__item--empty">
+              <span class="phone__img">{% if i == 1 %}{% render 'jewel-art', name: 'hoops' %}{% else %}{% render 'jewel-art', name: 'bag' %}{% endif %}</span>
+              <span class="phone__n">{% if i == 1 %}Pendientes Argolla Trenzada{% else %}Bolsos Camel{% endif %}</span>
+              <span class="phone__d">{{ 'sections.tiktok.discount' | t: percent: 20 }}</span>
+              <span class="phone__p">{% if i == 1 %}12,99 €{% else %}35 €{% endif %}</span>
+            </span>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Banda TikTok",
+  "class": "section-tiktok",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Síguenos en TikTok" },
+    { "type": "text", "id": "handle", "label": "Usuario de TikTok", "default": "cameljoyeria" },
+    { "type": "url", "id": "profile_url", "label": "Enlace del perfil", "info": "Vacío = enlace de TikTok de Ajustes del tema > Redes sociales." },
+    { "type": "number", "id": "followers", "label": "Seguidores (contador animado)", "default": 614, "info": "0 = ocultar." },
+    { "type": "text", "id": "followers_label", "label": "Texto del contador", "default": "seguidores" },
+    { "type": "textarea", "id": "bio", "label": "Bio", "default": "Joyas waterproof & hipoalergénicas · Gafas y relojes para tu día a día · Tu estilo, tu esencia CAMEL." },
+    { "type": "text", "id": "button_label", "label": "Botón principal", "default": "Seguir en TikTok" },
+    { "type": "text", "id": "button_2_label", "label": "Botón secundario", "default": "Ver en TikTok Shop" },
+    { "type": "url", "id": "button_2_link", "label": "Enlace del botón secundario", "default": "https://bit.ly/mitiendacamel" },
+    { "type": "text", "id": "instagram_text", "label": "Texto de Instagram", "default": "También en Instagram:" },
+    { "type": "header", "content": "Móvil" },
+    { "type": "text", "id": "phone_label", "label": "Barra del móvil", "default": "Lo más visto" },
+    { "type": "product", "id": "product_1", "label": "Producto 1" },
+    { "type": "product", "id": "product_2", "label": "Producto 2" }
+  ],
+  "presets": [{ "name": "Banda TikTok" }]
+}
+{% endschema %}

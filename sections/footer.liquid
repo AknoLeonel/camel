@@ -1,0 +1,139 @@
+{%- liquid
+  assign wa = settings.whatsapp_number | remove: ' ' | remove: '+'
+-%}
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div class="footer__brand">
+      {% render 'logo-camel', variant: 'footer' %}
+      {%- if section.settings.text != blank -%}
+        <div class="footer__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+      <ul class="footer__social">
+        {%- if settings.social_tiktok_link != blank -%}<li><a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon-tiktok' %}</a></li>{%- endif -%}
+        {%- if settings.social_instagram_link != blank -%}<li><a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon-instagram' %}</a></li>{%- endif -%}
+        {%- if wa != blank -%}<li><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'icon-whatsapp' %}</a></li>{%- endif -%}
+        {%- if settings.social_facebook_link != blank -%}<li><a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">Facebook</a></li>{%- endif -%}
+        {%- if settings.social_pinterest_link != blank -%}<li><a href="{{ settings.social_pinterest_link }}" target="_blank" rel="noopener">Pinterest</a></li>{%- endif -%}
+      </ul>
+    </div>
+
+    <div class="footer__menus">
+      {%- if section.settings.menu.links.size > 0 -%}
+        <nav class="footer__menu" aria-label="{{ section.settings.menu.title | escape }}">
+          <p class="kicker">{{ section.settings.menu_title | default: section.settings.menu.title }}</p>
+          <ul>
+            {%- for link in section.settings.menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+      {%- if section.settings.legal_menu.links.size > 0 -%}
+        <nav class="footer__menu footer__legal" aria-label="{{ 'general.legal' | t }}">
+          <p class="kicker">{{ section.settings.legal_title | default: section.settings.legal_menu.title }}</p>
+          <ul>
+            {%- for link in section.settings.legal_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- else -%}
+        {%- comment -%} Sin menú legal: enlaza las políticas generadas en Ajustes > Políticas. {%- endcomment -%}
+        <nav class="footer__menu footer__legal" aria-label="{{ 'general.legal' | t }}">
+          <p class="kicker">{{ 'general.legal' | t }}</p>
+          <ul>
+            {%- for policy in shop.policies -%}
+              <li><a href="{{ policy.url }}">{{ policy.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_country or section.settings.show_language -%}
+      {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+        <localization-form class="footer__loc">
+          {%- form 'localization', id: 'FooterLocalization' -%}
+            {%- if section.settings.show_country and localization.available_countries.size > 1 -%}
+              <label class="field">
+                <span>{{ 'localization.country' | t }}</span>
+                <select name="country_code" data-autosubmit>
+                  {%- for country in localization.available_countries -%}
+                    <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>
+                      {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </label>
+            {%- endif -%}
+            {%- if section.settings.show_language and localization.available_languages.size > 1 -%}
+              <label class="field">
+                <span>{{ 'localization.language' | t }}</span>
+                <select name="language_code" data-autosubmit>
+                  {%- for language in localization.available_languages -%}
+                    <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>
+                      {{ language.endonym_name | capitalize }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </label>
+            {%- endif -%}
+            <noscript><button class="btn btn--line" type="submit"><span>{{ 'localization.update' | t }}</span></button></noscript>
+          {%- endform -%}
+        </localization-form>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+      <ul class="footer__pay" aria-label="{{ 'general.payment_methods' | t }}">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag: class: 'pay-icon' }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    <p class="footer__copy">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}</span>
+      {%- if section.settings.credit_text != blank -%}
+        {%- if section.settings.credit_link != blank -%}
+          <a href="{{ section.settings.credit_link }}" class="footer__credit" target="_blank" rel="noopener">{{ section.settings.credit_text | escape }}</a>
+        {%- else -%}
+          <span class="footer__credit">{{ section.settings.credit_text | escape }}</span>
+        {%- endif -%}
+      {%- endif -%}
+    </p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Pie de página",
+  "class": "section-footer",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texto de marca",
+      "default": "<p>Tu estilo, tu esencia CAMEL. Joyas waterproof & hipoalergénicas, gafas y relojes para tu día a día. Envíos desde España a toda Europa.</p>"
+    },
+    { "type": "header", "content": "Menús" },
+    { "type": "link_list", "id": "menu", "label": "Menú principal del pie", "default": "footer" },
+    { "type": "text", "id": "menu_title", "label": "Título del menú", "default": "Tienda" },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Menú legal",
+      "info": "Crea un menú \"Legal\" con Aviso legal, Privacidad, Cookies, Envíos y Reembolsos (Ajustes > Políticas). Si se deja vacío, se listan las políticas automáticamente."
+    },
+    { "type": "text", "id": "legal_title", "label": "Título del menú legal", "default": "Información" },
+    { "type": "header", "content": "País e idioma" },
+    { "type": "checkbox", "id": "show_country", "label": "Mostrar selector de país/moneda", "default": true },
+    { "type": "checkbox", "id": "show_language", "label": "Mostrar selector de idioma", "default": true },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Mostrar iconos de pago", "default": true },
+    { "type": "header", "content": "Créditos" },
+    { "type": "text", "id": "credit_text", "label": "Texto de crédito", "default": "Web por H&M Studios" },
+    { "type": "url", "id": "credit_link", "label": "Enlace de crédito" }
+  ]
+}
+{% endschema %}

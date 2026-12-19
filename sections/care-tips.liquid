@@ -1,0 +1,63 @@
+{%- assign s = section.settings -%}
+<section class="care" id="cuidados" aria-labelledby="CareTitle-{{ section.id }}">
+  <div class="wrap">
+    <div class="sec-head">
+      {%- if s.kicker != blank -%}<p class="kicker reveal">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="title" id="CareTitle-{{ section.id }}">{% render 'title-lines', text: s.title %}</h2>
+    </div>
+    <ul class="care__list">
+      {%- for block in section.blocks -%}
+        <li class="reveal" style="--d:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          {% render 'icon-feature', name: block.settings.icon %}
+          <div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cuidados",
+  "class": "section-care",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Cuidados" },
+    { "type": "text", "id": "title", "label": "Título", "info": "| separa líneas, *cursiva dorada*.", "default": "Brillo que|*se cuida* fácil" }
+  ],
+  "blocks": [
+    {
+      "type": "tip",
+      "name": "Consejo",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icono",
+          "options": [
+            { "value": "dry", "label": "Secar" },
+            { "value": "perfume", "label": "Perfume" },
+            { "value": "box", "label": "Joyero" },
+            { "value": "clean", "label": "Limpieza" },
+            { "value": "drop", "label": "Gota" },
+            { "value": "heart", "label": "Corazón" }
+          ],
+          "default": "dry"
+        },
+        { "type": "text", "id": "title", "label": "Título", "default": "Sécalas después del agua" },
+        { "type": "textarea", "id": "text", "label": "Texto", "default": "Son waterproof, pero secarlas con un paño suave mantiene el brillo como el primer día." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cuidados",
+      "blocks": [
+        { "type": "tip", "settings": { "icon": "dry", "title": "Sécalas después del agua", "text": "Son waterproof, pero secarlas con un paño suave mantiene el brillo como el primer día." } },
+        { "type": "tip", "settings": { "icon": "perfume", "title": "Primero perfume y crema", "text": "Aplica perfume, cremas y lacas antes de ponerte las joyas y déjalos secar." } },
+        { "type": "tip", "settings": { "icon": "box", "title": "Guárdalas por separado", "text": "En su bolsita o en un joyero con compartimentos, para evitar roces y arañazos." } },
+        { "type": "tip", "settings": { "icon": "clean", "title": "Limpieza suave", "text": "Agua tibia, un poco de jabón neutro y un paño de microfibra. Nada de productos abrasivos." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

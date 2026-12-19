@@ -1,0 +1,39 @@
+<section class="account account--narrow">
+  <div class="wrap wrap--xs">
+    <div data-login-view>
+      <p class="kicker">{{ 'customer.kicker' | t }}</p>
+      <h1 class="title in"><span class="ln"><span>{{ 'customer.login.title' | t }}</span></span></h1>
+      {%- form 'customer_login', class: 'aform', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}<div class="form-msg form-msg--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <label class="field"><span>{{ 'customer.email' | t }}</span><input type="email" name="customer[email]" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
+        {%- if form.password_needed -%}
+          <label class="field"><span>{{ 'customer.password' | t }}</span><input type="password" name="customer[password]" autocomplete="current-password" required></label>
+          <a class="aform__link" href="#recover" data-toggle-recover>{{ 'customer.login.forgot' | t }}</a>
+        {%- endif -%}
+        <button class="btn btn--gold btn--block" type="submit"><span>{{ 'customer.login.submit' | t }}</span></button>
+        <a class="aform__link" href="{{ routes.account_register_url }}">{{ 'customer.login.create' | t }}</a>
+      {%- endform -%}
+      {%- if shop.checkout.guest_login -%}
+        {%- form 'guest_login', class: 'aform aform--guest' -%}
+          <button class="btn btn--line btn--block" type="submit"><span>{{ 'customer.login.guest' | t }}</span></button>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+
+    <div id="recover" class="aform-recover" data-recover-view hidden>
+      <h2 class="title in"><span class="ln"><span>{{ 'customer.recover.title' | t }}</span></span></h2>
+      <p>{{ 'customer.recover.text' | t }}</p>
+      {%- form 'recover_customer_password', class: 'aform' -%}
+        {%- if form.errors -%}<div class="form-msg form-msg--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        {%- if form.posted_successfully? -%}<p class="form-msg form-msg--ok" role="status" data-recover-success>{{ 'customer.recover.success' | t }}</p>{%- endif -%}
+        <label class="field"><span>{{ 'customer.email' | t }}</span><input type="email" name="email" autocomplete="email" required></label>
+        <button class="btn btn--gold btn--block" type="submit"><span>{{ 'customer.recover.submit' | t }}</span></button>
+        <a class="aform__link" href="#login" data-toggle-recover>{{ 'customer.recover.cancel' | t }}</a>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Acceso de clientes", "class": "section-login", "settings": [] }
+{% endschema %}

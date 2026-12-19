@@ -1,0 +1,67 @@
+{%- assign wa_text = 'cart.whatsapp_message' | t -%}
+<section class="cart-page" data-cart-page>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">{{ 'cart.kicker' | t }}</p>
+      <h1 class="title in"><span class="ln"><span>{{ 'cart.title' | t }}{% if cart.item_count > 0 %} <em>({{ cart.item_count }})</em>{% endif %}</span></span></h1>
+    </div>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="empty-state">
+        {% render 'jewel-art', name: 'ring' %}
+        <p>{{ 'cart.empty' | t }}</p>
+        <a class="btn btn--gold" href="{{ routes.all_products_collection_url }}"><span>{{ 'cart.discover' | t }}</span></a>
+        {%- if shop.customer_accounts_enabled and customer == nil -%}
+          <p class="empty-state__login">{{ 'cart.login_html' | t: link: routes.account_login_url }}</p>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" class="cart-page__grid" novalidate>
+        <div class="cart-page__lines">
+          <ul class="bag__items" data-cart-items>
+            {%- for item in cart.items -%}
+              {% render 'cart-line-item', item: item, line: forloop.index, context: 'page' %}
+            {%- endfor -%}
+          </ul>
+          <noscript><button class="btn btn--line" type="submit" name="update"><span>{{ 'cart.update' | t }}</span></button></noscript>
+        </div>
+        <aside class="cart-page__sum">
+          {% render 'free-shipping' %}
+          {%- if section.settings.show_note -%}
+            <label class="field">
+              <span>{{ 'cart.note_label' | t }}</span>
+              <textarea name="note" rows="3" data-cart-note>{{ cart.note }}</textarea>
+            </label>
+          {%- endif -%}
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            <ul class="bag__discounts">
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <li>{{ discount.title }} (−{{ discount.total_allocated_amount | money }})</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <p class="bag__sub"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money_with_currency }}</strong></p>
+          <p class="bag__note">{{ 'cart.taxes_shipping' | t }}</p>
+          <button class="btn btn--gold btn--block btn--lg" type="submit" name="checkout">{% render 'icon-feature', name: 'lock' %}<span>{{ 'cart.checkout' | t }}</span></button>
+          {%- if additional_checkout_buttons and section.settings.show_dynamic -%}
+            <div class="cart-page__dynamic">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+          {%- if settings.whatsapp_number != blank -%}
+            <a class="bag__wa" href="{% render 'whatsapp-link', text: wa_text %}" target="_blank" rel="noopener">{% render 'icon-whatsapp' %}<span>{{ 'cart.whatsapp_doubts' | t }}</span></a>
+          {%- endif -%}
+        </aside>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Carrito",
+  "class": "section-main-cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_note", "label": "Permitir nota del pedido", "default": true },
+    { "type": "checkbox", "id": "show_dynamic", "label": "Mostrar botones de pago rápido", "default": true }
+  ]
+}
+{% endschema %}

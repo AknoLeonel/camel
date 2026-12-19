@@ -1,0 +1,50 @@
+{%- liquid
+  assign s = section.settings
+  assign wa = settings.whatsapp_number | remove: ' ' | remove: '+'
+-%}
+<section class="contact" id="contacto" aria-labelledby="ContactTitle-{{ section.id }}">
+  <div class="wrap contact__in">
+    {% render 'logo-camel', variant: 'knot', class: 'knot--contact reveal' %}
+    {%- if s.kicker != blank -%}<p class="kicker reveal">{{ s.kicker | escape }}</p>{%- endif -%}
+    <h2 class="title" id="ContactTitle-{{ section.id }}">{% render 'title-lines', text: s.title %}</h2>
+    {%- if s.text != blank -%}<p class="contact__lead reveal">{{ s.text | escape }}</p>{%- endif -%}
+    {%- if s.button_label != blank and wa != blank -%}
+      <div class="contact__cta reveal">
+        <a class="btn btn--gold btn--lg" href="{% render 'whatsapp-link', text: s.whatsapp_text %}" target="_blank" rel="noopener"><span>{{ s.button_label | escape }}</span></a>
+      </div>
+    {%- endif -%}
+    <ul class="contact__links reveal">
+      {%- if wa != blank -%}
+        <li><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener"><span>WhatsApp</span>{{ s.phone_display | default: wa }}</a></li>
+      {%- endif -%}
+      {%- if settings.social_tiktok_link != blank -%}
+        {%- assign tt = settings.social_tiktok_link | split: '/' | last -%}
+        <li><a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener"><span>TikTok</span>{{ tt }}</a></li>
+      {%- endif -%}
+      {%- if settings.social_instagram_link != blank -%}
+        {%- assign ig = settings.social_instagram_link | split: 'instagram.com/' | last | remove: '/' -%}
+        <li><a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener"><span>Instagram</span>@{{ ig }}</a></li>
+      {%- endif -%}
+      {%- if s.email != blank -%}
+        <li><a href="mailto:{{ s.email }}"><span>Email</span>{{ s.email }}</a></li>
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contacto (WhatsApp)",
+  "class": "section-contact",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Contacto" },
+    { "type": "text", "id": "title", "label": "Título", "info": "| separa líneas, *cursiva dorada*.", "default": "Hablemos de|tu *próxima joya*" },
+    { "type": "text", "id": "text", "label": "Texto", "default": "Te respondemos personalmente por WhatsApp. Envíos desde España a toda Europa." },
+    { "type": "text", "id": "button_label", "label": "Botón", "default": "Escribir por WhatsApp" },
+    { "type": "text", "id": "whatsapp_text", "label": "Mensaje de WhatsApp", "default": "¡Hola Camel! Me gustaría hacer una consulta." },
+    { "type": "text", "id": "phone_display", "label": "Teléfono visible", "default": "+34 684 76 50 61" },
+    { "type": "text", "id": "email", "label": "Email (opcional)" }
+  ],
+  "presets": [{ "name": "Contacto (WhatsApp)" }]
+}
+{% endschema %}

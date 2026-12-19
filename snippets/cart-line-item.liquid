@@ -1,0 +1,53 @@
+{%- comment -%}
+  Línea de la bolsa (cajón y página de carrito).
+  Parámetros: item (line_item), line (índice 1..n), context ('drawer' | 'page')
+{%- endcomment -%}
+{%- capture art -%}{% render 'art-key', type: item.product.product_type, fallback: item.product.title %}{%- endcapture -%}
+<li class="bag__item" data-line-key="{{ item.key }}" data-line="{{ line }}">
+  <a class="bag__thumb{% if item.image %} has-photo{% endif %}" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}
+      {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100, 160, 200', sizes: '76px', alt: '' }}
+    {%- else -%}
+      {% render 'jewel-art', name: art %}
+    {%- endif -%}
+  </a>
+  <div class="bag__info">
+    {%- if item.product.product_type != blank -%}<p class="bag__meta">{{ item.product.product_type }}</p>{%- endif -%}
+    <p class="bag__name"><a href="{{ item.url }}">{{ item.product.title }}</a></p>
+    {%- unless item.product.has_only_default_variant -%}
+      <p class="bag__variant">{{ item.variant.title }}</p>
+    {%- endunless -%}
+    {%- for prop in item.properties -%}
+      {%- assign first_char = prop.first | slice: 0 -%}
+      {%- if prop.last != blank and first_char != '_' -%}
+        <p class="bag__variant">{{ prop.first }}: {{ prop.last }}</p>
+      {%- endif -%}
+    {%- endfor -%}
+    <p class="bag__price">
+      {%- if item.original_price > item.final_price -%}
+        <span>{{ item.final_price | money }}</span><s>{{ item.original_price | money }}</s>
+      {%- elsif item.variant.compare_at_price > item.final_price -%}
+        <span>{{ item.final_price | money }}</span><s>{{ item.variant.compare_at_price | money }}</s>
+      {%- else -%}
+        <span>{{ item.final_price | money }}</span>
+      {%- endif -%}
+      {%- if item.quantity > 1 %} <small class="bag__each">{{ 'cart.each' | t }}</small>{% endif -%}
+    </p>
+    {%- for discount in item.line_level_discount_allocations -%}
+      <p class="bag__discount">{{ discount.discount_application.title }} (−{{ discount.amount | money }})</p>
+    {%- endfor -%}
+    <div class="qty qty--sm" role="group" aria-label="{{ 'products.quantity_named' | t: title: item.product.title }}">
+      <button type="button" data-line-change="{{ item.quantity | minus: 1 }}" aria-label="{{ 'products.decrease' | t }}">−</button>
+      {%- if context == 'page' -%}
+        <input class="qty__input" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" aria-label="{{ 'products.quantity' | t }}" data-line-input>
+      {%- else -%}
+        <output aria-live="polite">{{ item.quantity }}</output>
+      {%- endif -%}
+      <button type="button" data-line-change="{{ item.quantity | plus: 1 }}" aria-label="{{ 'products.increase' | t }}">+</button>
+    </div>
+  </div>
+  <div class="bag__end">
+    <button class="bag__remove" type="button" data-line-change="0" aria-label="{{ 'cart.remove_named' | t: title: item.product.title }}">{% render 'icon-close' %}</button>
+    {%- if item.quantity > 1 -%}<p class="bag__line-total">{{ item.final_line_price | money }}</p>{%- endif -%}
+  </div>
+</li>

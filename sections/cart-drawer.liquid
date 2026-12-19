@@ -1,0 +1,65 @@
+{%- comment -%}
+  Cajón de la bolsa (carrito real de Shopify). theme.js lo vuelve a pintar con la Section Rendering API
+  (sections: "cart-drawer,cart-count") tras /cart/add.js y /cart/change.js. Lo que se reemplaza es [data-drawer-body].
+{%- endcomment -%}
+{%- assign wa_text = 'cart.whatsapp_message' | t -%}
+<dialog class="sheet bag{% if cart.item_count == 0 %} is-empty{% endif %}" id="CartDrawer" aria-labelledby="CartDrawerTitle" data-cart-drawer>
+  <div class="sheet__panel" data-drawer-body>
+    <div class="bag__head">
+      <h2 id="CartDrawerTitle">{{ 'cart.title' | t }} <span>{% if cart.item_count > 0 %}({{ cart.item_count }}){% endif %}</span></h2>
+      <button class="sheet__close" type="button" data-close aria-label="{{ 'cart.close' | t }}">{% render 'icon-close' %}</button>
+    </div>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="bag__empty">
+        {% render 'jewel-art', name: 'ring' %}
+        <p>{{ 'cart.empty' | t }}</p>
+        <a class="btn btn--line" href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}"><span>{{ 'cart.discover' | t }}</span></a>
+      </div>
+    {%- else -%}
+      {% render 'free-shipping' %}
+      <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" class="bag__form" novalidate>
+        <ul class="bag__items" data-cart-items>
+          {%- for item in cart.items -%}
+            {% render 'cart-line-item', item: item, line: forloop.index, context: 'drawer' %}
+          {%- endfor -%}
+        </ul>
+
+        <div class="bag__foot">
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            <ul class="bag__discounts">
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <li>{{ discount.title }} (−{{ discount.total_allocated_amount | money }})</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <p class="bag__sub"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money_with_currency }}</strong></p>
+          <p class="bag__note">{{ 'cart.taxes_shipping' | t }}</p>
+          {%- if section.settings.show_note -%}
+            <details class="bag__notebox">
+              <summary>{{ 'cart.note_label' | t }}</summary>
+              <textarea name="note" form="CartDrawerForm" rows="3" data-cart-note aria-label="{{ 'cart.note_label' | t }}">{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+          <button class="btn btn--gold btn--block" type="submit" name="checkout" form="CartDrawerForm"{% if cart.item_count == 0 %} disabled{% endif %}>
+            {% render 'icon-feature', name: 'lock' %}<span>{{ 'cart.checkout' | t }}</span>
+          </button>
+          <a class="bag__shop" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a>
+          {%- if settings.whatsapp_number != blank -%}
+            <a class="bag__wa" href="{% render 'whatsapp-link', text: wa_text %}" target="_blank" rel="noopener">{% render 'icon-whatsapp' %}<span>{{ 'cart.whatsapp_doubts' | t }}</span></a>
+          {%- endif -%}
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Cajón de la bolsa",
+  "settings": [
+    { "type": "url", "id": "empty_link", "label": "Enlace del botón cuando la bolsa está vacía" },
+    { "type": "checkbox", "id": "show_note", "label": "Permitir nota del pedido", "default": false }
+  ]
+}
+{% endschema %}

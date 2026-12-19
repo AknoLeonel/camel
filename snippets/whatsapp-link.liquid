@@ -1,0 +1,3 @@
+{%- comment -%} Devuelve la URL de WhatsApp con mensaje opcional. Parámetros: text {%- endcomment -%}
+{%- assign wa = settings.whatsapp_number | remove: ' ' | remove: '+' | remove: '-' -%}
+{%- if text != blank -%}https://wa.me/{{ wa }}?text={{ text | url_encode }}{%- else -%}https://wa.me/{{ wa }}{%- endif -%}

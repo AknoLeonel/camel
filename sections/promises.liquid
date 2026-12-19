@@ -1,0 +1,60 @@
+<section class="promises" aria-label="{{ section.settings.label | escape }}">
+  <ul class="promises__list wrap" style="--cols:{{ section.blocks.size | at_most: 4 }}">
+    {%- for block in section.blocks -%}
+      <li class="reveal" style="--d:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        {% render 'icon-feature', name: block.settings.icon %}
+        <h3>{{ block.settings.title | escape }}</h3>
+        {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Promesas",
+  "class": "section-promises",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Etiqueta accesible", "default": "Nuestras promesas" }
+  ],
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Promesa",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icono",
+          "options": [
+            { "value": "drop", "label": "Gota (waterproof)" },
+            { "value": "shield", "label": "Escudo (hipoalergénica)" },
+            { "value": "diamond", "label": "Diamante" },
+            { "value": "globe", "label": "Mundo (envíos)" },
+            { "value": "truck", "label": "Camión" },
+            { "value": "gift", "label": "Regalo" },
+            { "value": "heart", "label": "Corazón" },
+            { "value": "return", "label": "Devolución" },
+            { "value": "lock", "label": "Pago seguro" }
+          ],
+          "default": "diamond"
+        },
+        { "type": "text", "id": "title", "label": "Título", "default": "Acero inoxidable" },
+        { "type": "text", "id": "text", "label": "Texto", "default": "Brillo que dura" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promesas",
+      "blocks": [
+        { "type": "promise", "settings": { "icon": "drop", "title": "Waterproof", "text": "Para el día a día" } },
+        { "type": "promise", "settings": { "icon": "shield", "title": "Hipoalergénicas", "text": "Pieles sensibles" } },
+        { "type": "promise", "settings": { "icon": "diamond", "title": "Acero inoxidable", "text": "Brillo que dura" } },
+        { "type": "promise", "settings": { "icon": "globe", "title": "Envíos a toda Europa", "text": "Desde España" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

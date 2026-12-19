@@ -1,0 +1,37 @@
+{%- comment -%}
+  Productos relacionados (Product Recommendations API). Se carga con JS al entrar en pantalla:
+  {{ routes.product_recommendations_url }}?section_id=…&product_id=…&limit=…&intent=related
+{%- endcomment -%}
+<section
+  class="related collection"
+  data-recommendations
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related"
+>
+  {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+    <div class="wrap">
+      <div class="sec-head">
+        {%- if section.settings.kicker != blank -%}<p class="kicker reveal">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+        <h2 class="title">{% render 'title-lines', text: section.settings.title %}</h2>
+      </div>
+      <ul class="grid">
+        {%- for product in recommendations.products -%}
+          {% render 'product-card', product: product, index: forloop.index0 %}
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Productos relacionados",
+  "class": "section-related",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "También te gustará" },
+    { "type": "text", "id": "title", "label": "Título", "info": "| separa líneas, *cursiva dorada*.", "default": "Combínalo|con *estilo*" },
+    { "type": "range", "id": "limit", "label": "Número de productos", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Productos relacionados" }]
+}
+{% endschema %}

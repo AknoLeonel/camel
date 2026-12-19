@@ -1,0 +1,22 @@
+{
+  "type": "footer",
+  "name": "Pie de página",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "text": "<p>Tu estilo, tu esencia CAMEL. Joyas waterproof & hipoalergénicas, gafas y relojes para tu día a día. Envíos desde España a toda Europa.</p>",
+        "menu": "footer",
+        "menu_title": "Tienda",
+        "legal_title": "Información",
+        "show_country": true,
+        "show_language": true,
+        "show_payment_icons": true,
+        "credit_text": "Web por H&M Studios"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

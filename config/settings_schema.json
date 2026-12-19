@@ -1,0 +1,314 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Camel Joyería",
+    "theme_version": "1.0.0",
+    "theme_author": "H&M Studios",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://wa.me/34684765061"
+  },
+  {
+    "name": "t:settings_schema.logo.name",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logotipo (imagen, opcional)",
+        "info": "Vacío = logotipo vectorial Camel (nudo dorado + CAMEL Joyería), recomendado."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Ancho del logotipo (imagen)",
+        "min": 60,
+        "max": 260,
+        "step": 10,
+        "unit": "px",
+        "default": 140
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32×32 px. Vacío = nudo dorado."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_intro",
+        "label": "Activar animación de entrada en la home",
+        "default": true,
+        "info": "Nudo que se dibuja, brillantes y letras CAMEL (≤ 2 s, se salta con cualquier toque). Solo la primera vez por sesión. Añade ?motion=1 a la URL para forzar las animaciones en una demo."
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Fondos"
+      },
+      {
+        "type": "color",
+        "id": "color_ivory",
+        "label": "Marfil (fondo principal)",
+        "default": "#faf6f0"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Crema (secciones alternas)",
+        "default": "#f3ebe0"
+      },
+      {
+        "type": "color",
+        "id": "color_sand",
+        "label": "Arena",
+        "default": "#e6d6c3"
+      },
+      {
+        "type": "color",
+        "id": "color_latte",
+        "label": "Latte",
+        "default": "#cbb49a"
+      },
+      {
+        "type": "header",
+        "content": "Texto"
+      },
+      {
+        "type": "color",
+        "id": "color_taupe",
+        "label": "Taupe (texto)",
+        "default": "#6b5a4a"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Espresso (títulos y banda TikTok)",
+        "default": "#2a211a"
+      },
+      {
+        "type": "header",
+        "content": "Oro champán"
+      },
+      {
+        "type": "color",
+        "id": "color_gold_1",
+        "label": "Oro claro",
+        "default": "#f1dca8"
+      },
+      {
+        "type": "color",
+        "id": "color_gold_2",
+        "label": "Oro medio",
+        "default": "#c7a25a"
+      },
+      {
+        "type": "color",
+        "id": "color_gold_3",
+        "label": "Oro oscuro",
+        "default": "#9a7638"
+      },
+      {
+        "type": "color",
+        "id": "color_gold_text",
+        "label": "Oro para textos pequeños (contraste AA)",
+        "default": "#86672f"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.typography.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "font_heading",
+        "label": "Títulos",
+        "options": [
+          {
+            "value": "cormorant_garamond",
+            "label": "Cormorant Garamond (recomendada)"
+          },
+          {
+            "value": "playfair_display",
+            "label": "Playfair Display"
+          },
+          {
+            "value": "bodoni_moda",
+            "label": "Bodoni Moda"
+          }
+        ],
+        "default": "cormorant_garamond"
+      },
+      {
+        "type": "select",
+        "id": "font_body",
+        "label": "Texto",
+        "options": [
+          {
+            "value": "jost",
+            "label": "Jost (recomendada)"
+          },
+          {
+            "value": "montserrat",
+            "label": "Montserrat"
+          },
+          {
+            "value": "lato",
+            "label": "Lato"
+          }
+        ],
+        "default": "jost"
+      },
+      {
+        "type": "paragraph",
+        "content": "Las fuentes se cargan desde Google Fonts (display=swap)."
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.products.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_style",
+        "label": "Fotos en las tarjetas",
+        "options": [
+          {
+            "value": "framed",
+            "label": "Enmarcadas (passe-partout crema, ideal para fotos pequeñas)"
+          },
+          {
+            "value": "cover",
+            "label": "A sangre (llenan la tarjeta, ideal para fotos grandes)"
+          }
+        ],
+        "default": "framed"
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "label": "Redondeo de tarjetas",
+        "min": 0,
+        "max": 30,
+        "step": 2,
+        "unit": "px",
+        "default": 18
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.cart.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Tipo de bolsa",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Cajón lateral (recomendado)"
+          },
+          {
+            "value": "page",
+            "label": "Página de carrito"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Envío gratis a partir de (€)",
+        "default": 0,
+        "info": "0 = ocultar la barra. Solo informativo: configura la misma tarifa gratuita en Ajustes > Envío y entrega."
+      },
+      {
+        "type": "text",
+        "id": "mobile_bar_label",
+        "label": "Botón de la barra móvil",
+        "default": "Ver colección"
+      },
+      {
+        "type": "url",
+        "id": "mobile_bar_link",
+        "label": "Enlace de la barra móvil"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.contact.name",
+    "settings": [
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "Número de WhatsApp (con prefijo, sin +)",
+        "default": "34684765061"
+      },
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Texto de anuncio por defecto",
+        "default": "Envíos desde España a toda Europa"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.social.name",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "TikTok",
+        "default": "https://www.tiktok.com/@cameljoyeria"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram",
+        "default": "https://www.instagram.com/cameljoyeria.es/"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.seo.name",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Imagen para compartir (Open Graph)",
+        "info": "1200×630 px. Se usa cuando la página no tiene imagen propia."
+      },
+      {
+        "type": "text",
+        "id": "seo_slogan",
+        "label": "Eslogan (datos estructurados)",
+        "default": "Tu estilo, tu esencia CAMEL"
+      },
+      {
+        "type": "textarea",
+        "id": "seo_fallback_description",
+        "label": "Descripción por defecto",
+        "default": "Pendientes, collares, anillos y pulseras de acero waterproof e hipoalergénicos, además de bolsos, gafas y relojes. Envíos desde España a toda Europa.",
+        "info": "Mejor: rellénala en Tienda online > Preferencias."
+      },
+      {
+        "type": "text",
+        "id": "seo_area_served",
+        "label": "Zona de servicio",
+        "default": "Unión Europea"
+      }
+    ]
+  }
+]

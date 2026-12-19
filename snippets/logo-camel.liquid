@@ -1,0 +1,33 @@
+{%- comment -%}
+  Logotipo Camel: nudo dorado (SVG en línea, degradado oro) + palabra CAMEL / Joyería.
+  Parámetros:
+  - variant: 'brand' (cabecera, por defecto) | 'knot' (solo el nudo, con pavé) | 'footer' (solo la palabra)
+  - class: clase extra
+  El nudo usa el símbolo #knot-strand y el degradado #gGold de snippets/svg-defs.
+{%- endcomment -%}
+{%- assign v = variant | default: 'brand' -%}
+{%- case v -%}
+  {%- when 'knot' -%}
+    <svg class="knot{% if class %} {{ class }}{% endif %}" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+      <g class="knot__strands">
+        <use href="#knot-strand"/>
+        <use href="#knot-strand" transform="matrix(1.06 0 0 1.07 -7.8 -5.6)"/>
+        <use href="#knot-strand" transform="matrix(.94 0 0 .93 7.8 5.6)"/>
+        <use href="#knot-strand" transform="translate(3 3.6)"/>
+      </g>
+      <path class="knot__pave" d="M128 16C138 32 124 60 102 77"/>
+      <path class="knot__pave" d="M76 110C88 126 122 130 156 114"/>
+    </svg>
+  {%- when 'footer' -%}
+    <span class="footer__word">CAMEL</span>
+    <span class="footer__sub">{{ 'general.brand_sub' | t }}</span>
+  {%- else -%}
+    <svg class="knot knot--brand{% if class %} {{ class }}{% endif %}" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+      <g class="knot__strands">
+        <use href="#knot-strand"/>
+        <use href="#knot-strand" transform="matrix(1.06 0 0 1.07 -7.8 -5.6)"/>
+        <use href="#knot-strand" transform="translate(3 3.6)"/>
+      </g>
+    </svg>
+    <span class="brand__text"><span class="brand__word">CAMEL</span><span class="brand__sub">{{ 'general.brand_sub' | t }}</span></span>
+{%- endcase -%}

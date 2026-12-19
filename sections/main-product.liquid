@@ -1,0 +1,234 @@
+{%- liquid
+  assign s = section.settings
+  assign current = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section.id
+  assign wa_msg = 'products.whatsapp_message' | t: title: product.title
+-%}
+{%- capture art -%}{% render 'art-key', type: product.product_type, fallback: product.title %}{%- endcapture -%}
+
+<section class="pdp" data-product-section data-section-id="{{ section.id }}" data-product-url="{{ product.url }}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}">
+      <ol>
+        <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+        {%- if collection -%}
+          <li><a href="{{ collection.url }}">{{ collection.title }}</a></li>
+        {%- elsif product.collections.size > 0 -%}
+          {%- assign pc = product.collections.first -%}
+          <li><a href="{{ pc.url }}">{{ pc.title }}</a></li>
+        {%- endif -%}
+        <li aria-current="page">{{ product.title }}</li>
+      </ol>
+    </nav>
+
+    <div class="pdp__grid">
+      {%- comment -%} ===== Galería: deslizable en móvil, miniaturas en escritorio ===== {%- endcomment -%}
+      <div class="pgal" data-gallery>
+        <div class="pgal__track" data-gallery-track tabindex="0" aria-label="{{ 'products.gallery' | t }}">
+          {%- if product.media.size > 0 -%}
+            {%- for media in product.media -%}
+              {%- assign alt = media.alt | default: product.title -%}
+              <div class="pgal__slide" data-media-id="{{ media.id }}" data-index="{{ forloop.index0 }}">
+                {%- case media.media_type -%}
+                  {%- when 'image' -%}
+                    {%- if forloop.first -%}
+                      {{ media | image_url: width: 1400 | image_tag: widths: '450, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 1100px) 600px, (min-width: 768px) 55vw, 100vw', preload: true, loading: 'eager', fetchpriority: 'high', alt: alt, class: 'pgal__img' }}
+                    {%- else -%}
+                      {{ media | image_url: width: 1400 | image_tag: widths: '450, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 1100px) 600px, (min-width: 768px) 55vw, 100vw', loading: 'lazy', alt: alt, class: 'pgal__img' }}
+                    {%- endif -%}
+                  {%- when 'external_video' -%}
+                    {{ media | external_video_tag: class: 'pgal__video', loading: 'lazy' }}
+                  {%- when 'video' -%}
+                    {{ media | video_tag: class: 'pgal__video', controls: true, playsinline: true, muted: true, preload: 'none', image_size: '1200x' }}
+                  {%- else -%}
+                    {{ media | media_tag: image_size: '1200x' }}
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="pgal__slide pgal__slide--art">{% render 'jewel-art', name: art %}</div>
+          {%- endif -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <div class="pgal__dots" aria-hidden="true">
+            {%- for media in product.media -%}<i{% if forloop.first %} class="is-on"{% endif %}></i>{%- endfor -%}
+          </div>
+          <div class="pgal__thumbs" role="list">
+            {%- for media in product.media -%}
+              <button class="pgal__thumb{% if forloop.first %} is-on{% endif %}" type="button" role="listitem" data-thumb="{{ forloop.index0 }}" aria-label="{{ 'products.show_image' | t: number: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+                {{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', widths: '90, 180', sizes: '80px', alt: '' }}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} ===== Información y compra ===== {%- endcomment -%}
+      <div class="pinfo">
+        {%- if product.product_type != blank -%}<p class="kicker">{{ product.product_type }}</p>{%- endif -%}
+        <h1 class="pinfo__title">{{ product.title }}</h1>
+        <div class="pinfo__price" data-product-price>
+          {% render 'price', product: product, variant: current, show_badge: true %}
+        </div>
+        {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
+          <p class="pinfo__tax">
+            {%- if cart.taxes_included -%}{{ 'products.tax_included' | t }}{%- endif -%}
+            {%- if shop.shipping_policy.body != blank %} {{ 'products.shipping_policy_html' | t: link: shop.shipping_policy.url }}{%- endif -%}
+          </p>
+        {%- endif -%}
+
+        {%- form 'product', product, id: form_id, class: 'pform', novalidate: 'novalidate', data-product-form: '' -%}
+          <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+
+          {%- unless product.has_only_default_variant -%}
+            <div class="pvariants" data-variant-picker>
+              {%- for option in product.options_with_values -%}
+                {%- assign oi = forloop.index0 -%}
+                <fieldset class="pvariants__group">
+                  <legend>{{ option.name }}: <span data-option-selected="{{ oi }}">{{ option.selected_value }}</span></legend>
+                  <div class="pvariants__values">
+                    {%- for value in option.values -%}
+                      <label class="vbtn">
+                        <input
+                          type="radio"
+                          name="option-{{ section.id }}-{{ oi }}"
+                          value="{{ value | escape }}"
+                          data-option-index="{{ oi }}"
+                          {% if option.selected_value == value %}checked{% endif %}
+                        >
+                        <span>{{ value }}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endfor -%}
+              <script type="application/json" data-variants-json>{{ product.variants | json }}</script>
+            </div>
+          {%- endunless -%}
+
+          <div class="pform__row">
+            <div class="qty" role="group" aria-label="{{ 'products.quantity' | t }}" data-qty>
+              <button type="button" data-qty-minus aria-label="{{ 'products.decrease' | t }}">−</button>
+              <input class="qty__input" type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric" aria-label="{{ 'products.quantity' | t }}">
+              <button type="button" data-qty-plus aria-label="{{ 'products.increase' | t }}">+</button>
+            </div>
+            <button
+              class="btn btn--gold btn--block"
+              type="submit"
+              name="add"
+              data-add-button
+              {% unless current.available %}disabled{% endunless %}
+            >
+              <span data-add-label>{%- if current.available -%}{{ 'products.add_to_bag' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}</span>
+            </button>
+          </div>
+          {%- if s.show_dynamic_checkout -%}
+            <div class="pform__dynamic">{{ form | payment_button }}</div>
+          {%- endif -%}
+          <p class="pform__error" role="alert" hidden data-form-error></p>
+        {%- endform -%}
+
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'features' -%}
+              {%- assign feats = block.settings.items | split: ',' -%}
+              <ul class="qv__feats" {{ block.shopify_attributes }}>
+                {%- for f in feats -%}{%- assign f2 = f | strip -%}{%- if f2 != blank -%}<li>{{ f2 | escape }}</li>{%- endif -%}{%- endfor -%}
+              </ul>
+            {%- when 'description' -%}
+              {%- if product.description != blank -%}
+                <div class="pinfo__desc rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+              {%- endif -%}
+            {%- when 'text' -%}
+              <div class="pinfo__text rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            {%- when 'accordion' -%}
+              {%- assign body = block.settings.content -%}
+              {%- if block.settings.source == 'description' -%}{%- assign body = product.description -%}{%- endif -%}
+              {%- if block.settings.source == 'page' and block.settings.page != blank -%}{%- assign body = block.settings.page.content -%}{%- endif -%}
+              {%- if body != blank -%}
+                <details class="pacc"{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
+                  <summary>{% if block.settings.icon != 'none' %}{% render 'icon-feature', name: block.settings.icon %}{% endif %}<span>{{ block.settings.title | escape }}</span><i aria-hidden="true"></i></summary>
+                  <div class="pacc__body rte">{{ body }}</div>
+                </details>
+              {%- endif -%}
+            {%- when 'whatsapp' -%}
+              {%- if settings.whatsapp_number != blank -%}
+                <a class="qv__ask" href="{% render 'whatsapp-link', text: wa_msg %}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ficha de producto",
+  "class": "section-main-product",
+  "settings": [
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Mostrar botones de pago rápido (Apple Pay, Google Pay, Shop Pay…)", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "features",
+      "name": "Etiquetas",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "items", "label": "Etiquetas separadas por comas", "default": "Acero inoxidable, Waterproof, Hipoalergénica" }
+      ]
+    },
+    { "type": "description", "name": "Descripción", "limit": 1, "settings": [] },
+    {
+      "type": "text",
+      "name": "Texto",
+      "settings": [{ "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Envío seguro desde España.</p>" }]
+    },
+    {
+      "type": "accordion",
+      "name": "Desplegable",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título", "default": "Material" },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icono",
+          "options": [
+            { "value": "none", "label": "Ninguno" },
+            { "value": "diamond", "label": "Diamante" },
+            { "value": "drop", "label": "Gota" },
+            { "value": "shield", "label": "Escudo" },
+            { "value": "clean", "label": "Limpieza" },
+            { "value": "truck", "label": "Envío" },
+            { "value": "return", "label": "Devolución" },
+            { "value": "gift", "label": "Regalo" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "Contenido",
+          "options": [
+            { "value": "custom", "label": "Texto de abajo" },
+            { "value": "description", "label": "Descripción del producto" },
+            { "value": "page", "label": "Página" }
+          ],
+          "default": "custom"
+        },
+        { "type": "richtext", "id": "content", "label": "Texto", "default": "<p>Acero inoxidable 316L, waterproof e hipoalergénico.</p>" },
+        { "type": "page", "id": "page", "label": "Página (si el contenido es una página)" },
+        { "type": "checkbox", "id": "open", "label": "Abierto por defecto", "default": false }
+      ]
+    },
+    {
+      "type": "whatsapp",
+      "name": "Preguntar por WhatsApp",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Texto", "default": "Preguntar por esta pieza en WhatsApp" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,46 @@
+<section class="account">
+  <div class="wrap">
+    <div class="account__head">
+      <div>
+        <p class="kicker">{{ 'customer.kicker' | t }}</p>
+        <h1 class="title in"><span class="ln"><span>{{ 'customer.account.hello' | t: name: customer.first_name }}</span></span></h1>
+      </div>
+      <a class="btn btn--line" href="{{ routes.account_logout_url }}"><span>{{ 'customer.account.logout' | t }}</span></a>
+    </div>
+    <div class="account__grid">
+      <div>
+        <h2 class="account__h">{{ 'customer.account.orders' | t }}</h2>
+        {%- paginate customer.orders by 20 -%}
+          {%- if customer.orders.size > 0 -%}
+            <table class="table">
+              <thead><tr><th scope="col">{{ 'customer.order.number' | t }}</th><th scope="col">{{ 'customer.order.date' | t }}</th><th scope="col">{{ 'customer.order.payment' | t }}</th><th scope="col">{{ 'customer.order.fulfillment' | t }}</th><th scope="col">{{ 'customer.order.total' | t }}</th></tr></thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                    <td>{{ order.created_at | time_tag: format: 'date' }}</td>
+                    <td>{{ order.financial_status_label }}</td>
+                    <td>{{ order.fulfillment_status_label }}</td>
+                    <td>{{ order.total_net_amount | money_with_currency }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          {%- else -%}
+            <p>{{ 'customer.account.no_orders' | t }}</p>
+          {%- endif -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+      </div>
+      <aside>
+        <h2 class="account__h">{{ 'customer.account.details' | t }}</h2>
+        {{ customer.default_address | format_address }}
+        <a class="aform__link" href="{{ routes.account_addresses_url }}">{{ 'customer.account.view_addresses' | t: count: customer.addresses_count }}</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Cuenta", "class": "section-account", "settings": [] }
+{% endschema %}

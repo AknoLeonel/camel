@@ -1,0 +1,27 @@
+{%- comment -%}
+  Devuelve (como texto) el nombre de la ilustración para un tipo de producto / colección.
+  Uso: {%- capture art -%}{% render 'art-key', type: product.product_type, fallback: product.title %}{%- endcapture -%}
+  Mapa: Pendientes→hoops, Collares→necklace, Anillos→ring, Pulseras→bracelet, Bolsos→bag, Gafas→glasses, Relojes→watch.
+{%- endcomment -%}
+{%- liquid
+  assign t = type | append: ' ' | append: fallback | downcase
+  if t contains 'pendiente' or t contains 'aro' or t contains 'argolla' or t contains 'earring'
+    echo 'hoops'
+  elsif t contains 'collar' or t contains 'colgante' or t contains 'necklace'
+    echo 'necklace'
+  elsif t contains 'anillo' or t contains 'ring'
+    echo 'ring'
+  elsif t contains 'pulsera' or t contains 'brazalete' or t contains 'bracelet'
+    echo 'bracelet'
+  elsif t contains 'bolso' or t contains 'bolsa' or t contains 'bag'
+    echo 'bag'
+  elsif t contains 'gafa' or t contains 'glasses'
+    echo 'glasses'
+  elsif t contains 'reloj' or t contains 'watch'
+    echo 'watch'
+  elsif t contains 'regalo' or t contains 'gift'
+    echo 'box'
+  else
+    echo 'ring'
+  endif
+-%}

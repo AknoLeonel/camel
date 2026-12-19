@@ -1,0 +1,61 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    {%- assign initial_title = gift_card.initial_value | money -%}
+    <title>{{ 'gift_card.title' | t: value: initial_title }} · {{ shop.name }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500&display=swap">
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body class="template-gift-card">
+    {% render 'svg-defs' %}
+    <main class="giftcard">
+      <div class="giftcard__card">
+        {% render 'logo-camel', variant: 'knot', class: 'knot--contact' %}
+        <p class="pw__word">CAMEL</p>
+        <p class="kicker">{{ 'gift_card.kicker' | t }}</p>
+        {%- assign initial = gift_card.initial_value | money -%}
+        <h1 class="title in"><span class="ln"><span>{{ 'gift_card.title' | t: value: initial }}</span></span></h1>
+        {%- if gift_card.balance != gift_card.initial_value -%}
+          {%- assign balance = gift_card.balance | money -%}
+          <p>{{ 'gift_card.balance' | t: value: balance }}</p>
+        {%- endif -%}
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          <p class="form-msg form-msg--error">{{ 'gift_card.expired' | t }}</p>
+        {%- elsif gift_card.expires_on -%}
+          {%- assign expires = gift_card.expires_on | date: '%d/%m/%Y' -%}
+          <p>{{ 'gift_card.expires_on' | t: date: expires }}</p>
+        {%- endif -%}
+        <p class="giftcard__code" id="GiftCardCode">{{ gift_card.code | format_code }}</p>
+        <button class="btn btn--line" type="button" data-copy="{{ gift_card.code }}"><span>{{ 'gift_card.copy' | t }}</span></button>
+        <div class="giftcard__qr" id="QrCode" data-identifier="{{ gift_card.qr_identifier }}"></div>
+        {%- if gift_card.pass_url -%}
+          <a href="{{ gift_card.pass_url }}" class="giftcard__wallet">
+            <img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="{{ 'gift_card.apple_wallet' | t }}" loading="lazy">
+          </a>
+        {%- endif -%}
+        <div class="giftcard__actions">
+          <a class="btn btn--gold" href="{{ shop.url }}" target="_blank" rel="noopener"><span>{{ 'gift_card.shop' | t }}</span></a>
+          <button class="btn btn--line" type="button" onclick="window.print();"><span>{{ 'gift_card.print' | t }}</span></button>
+        </div>
+      </div>
+    </main>
+    <script>
+      window.addEventListener('load', function () {
+        var qr = document.getElementById('QrCode');
+        if (qr && window.QRCode) new QRCode(qr, { text: qr.dataset.identifier, width: 120, height: 120 });
+        document.querySelectorAll('[data-copy]').forEach(function (b) {
+          b.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy); });
+        });
+      });
+    </script>
+  </body>
+</html>

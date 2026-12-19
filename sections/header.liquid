@@ -1,0 +1,142 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign wa_text = 'general.whatsapp_hello' | t
+-%}
+<header class="header{% if section.settings.sticky == false %} header--static{% endif %}" data-header>
+  <div class="header__in">
+    <button class="burger" type="button" aria-label="{{ 'general.menu_open' | t }}" aria-expanded="false" aria-controls="MobileMenu" data-burger>
+      <span></span><span></span>
+    </button>
+
+    <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+      {%- if settings.logo != blank -%}
+        {%- assign logo_h = settings.logo_width | divided_by: settings.logo.aspect_ratio | round -%}
+        {{ settings.logo | image_url: width: 600 | image_tag: class: 'brand__img', widths: '150, 300, 450, 600', sizes: '200px', width: settings.logo_width, height: logo_h, alt: shop.name, loading: 'eager' }}
+      {%- else -%}
+        {% render 'logo-camel' %}
+      {%- endif -%}
+    </a>
+
+    <nav class="nav" aria-label="{{ 'general.nav_main' | t }}">
+      {%- for link in menu.links -%}
+        {%- if link.links.size > 0 -%}
+          <div class="nav__item nav__item--drop">
+            <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+            <div class="nav__drop">
+              {%- for child in link.links -%}
+                <a href="{{ child.url }}"{% if child.active %} aria-current="page"{% endif %}>{{ child.title }}</a>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- else -%}
+          <a class="nav__item" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+
+    <div class="header__icons">
+      {%- if section.settings.show_search -%}
+        <button class="icon-btn" type="button" data-open-search aria-label="{{ 'general.search.open' | t }}" aria-controls="SearchDialog">
+          {% render 'icon-search' %}
+        </button>
+      {%- endif -%}
+      {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
+        <a class="icon-btn icon-btn--account" href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" aria-label="{{ 'general.account' | t }}">
+          {% render 'icon-account' %}
+        </a>
+      {%- endif -%}
+      {%- if settings.cart_type == 'drawer' -%}
+        <button class="icon-btn bag-btn" type="button" data-open-bag aria-label="{{ 'general.bag_open' | t: count: cart.item_count }}">
+          {% render 'icon-bag' %}
+          <span class="bag-count{% if cart.item_count > 0 %} has{% endif %}" data-bag-count>{{ cart.item_count }}</span>
+        </button>
+      {%- else -%}
+        <a class="icon-btn bag-btn" href="{{ routes.cart_url }}" aria-label="{{ 'general.bag_open' | t: count: cart.item_count }}">
+          {% render 'icon-bag' %}
+          <span class="bag-count{% if cart.item_count > 0 %} has{% endif %}" data-bag-count>{{ cart.item_count }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="MobileMenu" hidden data-menu>
+  <nav class="menu__nav" aria-label="{{ 'general.nav_mobile' | t }}">
+    {%- for link in menu.links -%}
+      {%- capture num -%}{%- if forloop.index < 10 -%}0{%- endif -%}{{ forloop.index }}{%- endcapture -%}
+      {%- if link.links.size > 0 -%}
+        <details class="menu__group" style="--i:{{ forloop.index0 }}">
+          <summary><small>{{ num }}</small> {{ link.title }}<i aria-hidden="true"></i></summary>
+          <div class="menu__sub">
+            <a href="{{ link.url }}">{{ 'general.view_all' | t }}</a>
+            {%- for child in link.links -%}
+              <a href="{{ child.url }}">{{ child.title }}</a>
+            {%- endfor -%}
+          </div>
+        </details>
+      {%- else -%}
+        <a href="{{ link.url }}" style="--i:{{ forloop.index0 }}"><small>{{ num }}</small> {{ link.title }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+  <div class="menu__foot">
+    {%- if shop.customer_accounts_enabled -%}
+      <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}">{{ 'general.account' | t }}</a>
+    {%- endif -%}
+    {%- if settings.whatsapp_number != blank -%}
+      <a href="{% render 'whatsapp-link', text: wa_text %}" target="_blank" rel="noopener">WhatsApp</a>
+    {%- endif -%}
+    {%- if settings.social_tiktok_link != blank -%}<a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener">TikTok</a>{%- endif -%}
+    {%- if settings.social_instagram_link != blank -%}<a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+  </div>
+</div>
+
+{%- if section.settings.show_search -%}
+  <dialog class="sheet search-sheet" id="SearchDialog" aria-label="{{ 'general.search.title' | t }}">
+    <div class="sheet__panel">
+      <button class="sheet__close" type="button" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon-close' %}</button>
+      <predictive-search class="psearch" data-loading-text="{{ 'general.search.loading' | t }}">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="psearch__form">
+          <label class="kicker" for="PredictiveSearchInput">{{ 'general.search.title' | t }}</label>
+          <div class="psearch__field">
+            <input
+              id="PredictiveSearchInput"
+              type="search"
+              name="q"
+              value="{{ search.terms | escape }}"
+              placeholder="{{ 'general.search.placeholder' | t }}"
+              autocomplete="off"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="PredictiveSearchResults"
+              aria-autocomplete="list"
+            >
+            <input type="hidden" name="options[prefix]" value="last">
+            <button type="submit" class="icon-btn" aria-label="{{ 'general.search.submit' | t }}">{% render 'icon-search' %}</button>
+          </div>
+        </form>
+        <div id="PredictiveSearchResults" class="psearch__results" role="listbox" hidden></div>
+      </predictive-search>
+    </div>
+  </dialog>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cabecera",
+  "class": "section-header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menú",
+      "default": "main-menu",
+      "info": "Tienda online > Navegación. Los elementos con submenú se muestran como desplegable."
+    },
+    { "type": "checkbox", "id": "sticky", "label": "Cabecera fija al hacer scroll (se encoge)", "default": true },
+    { "type": "checkbox", "id": "show_search", "label": "Mostrar búsqueda", "default": true },
+    { "type": "checkbox", "id": "show_account", "label": "Mostrar icono de cuenta", "default": true }
+  ]
+}
+{% endschema %}

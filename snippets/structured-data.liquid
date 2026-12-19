@@ -1,0 +1,66 @@
+{%- comment -%} Datos estructurados: OnlineStore (sameAs desde ajustes del tema) + WebSite con búsqueda en la home + Product en fichas. {%- endcomment -%}
+{%- liquid
+  assign same_as = ''
+  if settings.social_tiktok_link != blank
+    assign same_as = same_as | append: settings.social_tiktok_link | append: '|'
+  endif
+  if settings.social_instagram_link != blank
+    assign same_as = same_as | append: settings.social_instagram_link | append: '|'
+  endif
+  if settings.social_facebook_link != blank
+    assign same_as = same_as | append: settings.social_facebook_link | append: '|'
+  endif
+  if settings.social_pinterest_link != blank
+    assign same_as = same_as | append: settings.social_pinterest_link | append: '|'
+  endif
+  assign same_as = same_as | split: '|'
+  assign wa = settings.whatsapp_number | remove: ' ' | remove: '+'
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    "@id": {{ request.origin | append: '/#tienda' | json }},
+    "name": {{ shop.name | json }},
+    {%- if settings.seo_slogan != blank %}"slogan": {{ settings.seo_slogan | json }},{% endif %}
+    {%- if shop.description != blank %}"description": {{ shop.description | json }},{% elsif settings.seo_fallback_description != blank %}"description": {{ settings.seo_fallback_description | json }},{% endif %}
+    "url": {{ request.origin | append: routes.root_url | json }},
+    {%- if settings.share_image %}
+    "logo": {{ settings.share_image | image_url: width: 600 | prepend: 'https:' | json }},
+    "image": {{ settings.share_image | image_url: width: 1200 | prepend: 'https:' | json }},
+    {%- elsif settings.logo %}
+    "logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},
+    {%- endif %}
+    {%- if wa != blank %}
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": {{ '+' | append: wa | json }},
+      "url": {{ 'https://wa.me/' | append: wa | json }},
+      "availableLanguage": ["es"]
+    },
+    {%- endif %}
+    "areaServed": { "@type": "Place", "name": {{ settings.seo_area_served | default: 'Unión Europea' | json }} },
+    "sameAs": {{ same_as | json }}
+  }
+</script>
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "url": {{ request.origin | append: routes.root_url | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ request.origin | append: routes.search_url | append: '?q={search_term_string}' | json }},
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+{%- endif -%}
+{%- if request.page_type == 'product' and product -%}
+  <script type="application/ld+json">
+    {{ product | structured_data }}
+  </script>
+{%- endif -%}

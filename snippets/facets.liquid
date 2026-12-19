@@ -1,0 +1,125 @@
+{%- comment -%}
+  Filtros nativos de Shopify (Search & Discovery) + orden.
+  Parámetros: results (collection o search), clear_url, terms (solo búsqueda), count
+  Los filtros disponibles se configuran en la app gratuita "Search & Discovery" de Shopify.
+{%- endcomment -%}
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign active_count = 0
+  for filter in results.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+-%}
+<form class="facets" id="FacetsForm" method="get" action="{{ request.path }}" data-facets>
+  {%- if terms -%}
+    <input type="hidden" name="q" value="{{ terms | escape }}">
+    <input type="hidden" name="options[prefix]" value="last">
+  {%- endif -%}
+  <div class="facets__bar">
+    {%- if results.filters.size > 0 -%}
+      <details class="facets__panel" data-facets-panel>
+        <summary class="fchip facets__toggle">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          <span>{{ 'collections.filters.title' | t }}{% if active_count > 0 %} ({{ active_count }}){% endif %}</span>
+        </summary>
+        <div class="facets__drawer">
+          {%- for filter in results.filters -%}
+            <fieldset class="facets__group">
+              <legend>{{ filter.label }}</legend>
+              {%- case filter.type -%}
+                {%- when 'boolean', 'list' -%}
+                  <ul class="facets__list">
+                    {%- for value in filter.values -%}
+                      <li>
+                        <label class="check{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                          <input
+                            type="checkbox"
+                            name="{{ value.param_name }}"
+                            value="{{ value.value }}"
+                            {% if value.active %}checked{% endif %}
+                            {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                          >
+                          <span class="check__box" aria-hidden="true"></span>
+                          <span>{{ value.label }} <small>({{ value.count }})</small></span>
+                        </label>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- when 'price_range' -%}
+                  {%- assign max_price = filter.range_max | divided_by: 100.0 -%}
+                  <div class="facets__price">
+                    <label class="field">
+                      <span>{{ 'collections.filters.from' | t }} ({{ cart.currency.symbol }})</span>
+                      <input
+                        type="number"
+                        name="{{ filter.min_value.param_name }}"
+                        {% if filter.min_value.value %}value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %}
+                        placeholder="0"
+                        min="0"
+                        step="0.01"
+                        inputmode="decimal"
+                      >
+                    </label>
+                    <label class="field">
+                      <span>{{ 'collections.filters.to' | t }} ({{ cart.currency.symbol }})</span>
+                      <input
+                        type="number"
+                        name="{{ filter.max_value.param_name }}"
+                        {% if filter.max_value.value %}value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}
+                        placeholder="{{ max_price }}"
+                        min="0"
+                        step="0.01"
+                        inputmode="decimal"
+                      >
+                    </label>
+                  </div>
+              {%- endcase -%}
+            </fieldset>
+          {%- endfor -%}
+          <div class="facets__actions">
+            <a class="btn btn--line" href="{{ clear_url }}"><span>{{ 'collections.filters.clear' | t }}</span></a>
+            <button class="btn btn--gold" type="submit"><span>{{ 'collections.filters.apply' | t }}</span></button>
+          </div>
+        </div>
+      </details>
+    {%- endif -%}
+
+    <label class="facets__sort">
+      <span class="visually-hidden">{{ 'collections.sort.label' | t }}</span>
+      <select name="sort_by" data-autosubmit aria-label="{{ 'collections.sort.label' | t }}">
+        {%- for option in results.sort_options -%}
+          <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+        {%- endfor -%}
+      </select>
+    </label>
+
+    {%- if count != blank -%}
+      <p class="facets__count">{{ 'collections.products_count' | t: count: count }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if active_count > 0 -%}
+    <div class="facets__active">
+      {%- for filter in results.filters -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+            {%- assign min_v = filter.min_value.value | default: 0 -%}
+            {%- assign max_v = filter.max_value.value | default: filter.range_max -%}
+            <a class="pill" href="{{ filter.url_to_remove }}">{{ min_v | money }} – {{ max_v | money }} {% render 'icon-close' %}<span class="visually-hidden">{{ 'collections.filters.remove' | t }}</span></a>
+          {%- endif -%}
+        {%- else -%}
+          {%- for value in filter.active_values -%}
+            <a class="pill" href="{{ value.url_to_remove }}">{{ value.label }} {% render 'icon-close' %}<span class="visually-hidden">{{ 'collections.filters.remove' | t }}</span></a>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <a class="pill pill--clear" href="{{ clear_url }}">{{ 'collections.filters.clear' | t }}</a>
+    </div>
+  {%- endif -%}
+</form>

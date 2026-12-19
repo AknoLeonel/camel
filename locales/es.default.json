@@ -1,0 +1,258 @@
+{
+  "general": {
+    "skip": "Saltar al contenido",
+    "brand_sub": "Joyería",
+    "home": "Inicio",
+    "account": "Mi cuenta",
+    "bag": "Bolsa",
+    "bag_label": "Abrir la bolsa",
+    "bag_open": {
+      "one": "Abrir la bolsa ({{ count }} artículo)",
+      "other": "Abrir la bolsa ({{ count }} artículos)"
+    },
+    "breadcrumbs": "Migas de pan",
+    "close": "Cerrar",
+    "legal": "Información legal",
+    "menu_open": "Abrir menú",
+    "menu_close": "Cerrar menú",
+    "nav_main": "Principal",
+    "nav_mobile": "Menú móvil",
+    "payment_methods": "Métodos de pago",
+    "view_all": "Ver todo",
+    "view_collection": "Ver colección",
+    "whatsapp_hello": "¡Hola Camel! Me gustaría hacer una consulta.",
+    "meta": {
+      "page": "Página {{ page }}",
+      "tags": "Etiquetas: {{ tags }}"
+    },
+    "pagination": {
+      "label": "Paginación",
+      "next": "Página siguiente",
+      "previous": "Página anterior",
+      "page": "Página {{ number }}"
+    },
+    "search": {
+      "open": "Abrir búsqueda",
+      "title": "Buscar",
+      "placeholder": "Buscar joyas, bolsos, relojes…",
+      "submit": "Buscar",
+      "loading": "Buscando…",
+      "products": "Productos",
+      "suggestions": "Sugerencias",
+      "no_results": "No hay resultados para «{{ terms }}».",
+      "view_all": "Ver todos los resultados de «{{ terms }}»",
+      "results_for": "Resultados para «{{ terms }}»",
+      "article": "Artículo",
+      "page": "Página"
+    }
+  },
+  "products": {
+    "add_to_bag": "Añadir a la bolsa",
+    "add_named": "Añadir {{ title }} a la bolsa",
+    "added": "«{{ title }}» añadido a la bolsa",
+    "ask_price": "Consultar precio",
+    "choose_options_named": "Elegir opciones de {{ title }}",
+    "decrease": "Restar uno",
+    "increase": "Sumar uno",
+    "from": "Desde {{ price }}",
+    "gallery": "Galería de imágenes, desliza para ver más",
+    "quantity": "Cantidad",
+    "quantity_named": "Cantidad de {{ title }}",
+    "regular_price": "Precio habitual",
+    "sale_price": "Precio de oferta",
+    "sale_badge": "-{{ percent }} %",
+    "shipping_policy_html": "<a href=\"{{ link }}\">Envío</a> calculado en el checkout.",
+    "show_image": "Ver imagen {{ number }}",
+    "sold_out": "Agotado",
+    "unavailable": "No disponible",
+    "tax_included": "Impuestos incluidos.",
+    "view": "Ver pieza",
+    "whatsapp_message": "¡Hola Camel! Me interesa la pieza «{{ title }}». ¿Me dais más información?"
+  },
+  "cart": {
+    "title": "Tu bolsa",
+    "kicker": "Bolsa",
+    "close": "Cerrar la bolsa",
+    "empty": "Tu bolsa está vacía.",
+    "discover": "Descubrir la colección",
+    "each": "c/u",
+    "subtotal": "Subtotal",
+    "taxes_shipping": "Impuestos incluidos. Envío calculado en el checkout.",
+    "checkout": "Finalizar compra",
+    "view_cart": "Ver la bolsa completa",
+    "remove_named": "Quitar {{ title }} de la bolsa",
+    "update": "Actualizar",
+    "note_label": "Nota para el pedido (p. ej., es un regalo)",
+    "error": "No se ha podido actualizar la bolsa. Inténtalo de nuevo.",
+    "whatsapp_doubts": "¿Dudas? Escríbenos por WhatsApp",
+    "whatsapp_message": "¡Hola Camel! Tengo una duda sobre mi pedido.",
+    "free_shipping_remaining_html": "Te faltan <strong>{{ amount }}</strong> para el envío gratis",
+    "free_shipping_reached": "¡Tienes envío gratis!",
+    "login_html": "¿Tienes cuenta? <a href=\"{{ link }}\">Inicia sesión</a> para comprar más rápido."
+  },
+  "collections": {
+    "kicker": "Colección",
+    "all_collections": "Colecciones",
+    "empty": "No hay piezas con estos filtros.",
+    "products_count": {
+      "one": "{{ count }} pieza",
+      "other": "{{ count }} piezas"
+    },
+    "sort": {
+      "label": "Ordenar por"
+    },
+    "filters": {
+      "title": "Filtrar",
+      "apply": "Aplicar",
+      "clear": "Quitar filtros",
+      "from": "Desde",
+      "to": "Hasta",
+      "remove": "Quitar filtro"
+    }
+  },
+  "sections": {
+    "categories": {
+      "rail_label": "Categorías, desplázate horizontalmente",
+      "placeholder": "Categoría"
+    },
+    "featured": {
+      "all": "Todo",
+      "filter_label": "Filtrar por categoría"
+    },
+    "tiktok": {
+      "discount": "{{ percent }} % de descuento"
+    }
+  },
+  "contact": {
+    "name": "Nombre",
+    "email": "Email",
+    "phone": "Teléfono",
+    "message": "Mensaje",
+    "send": "Enviar",
+    "success": "¡Gracias! Te responderemos muy pronto."
+  },
+  "blogs": {
+    "kicker": "Diario Camel",
+    "back": "Volver al blog"
+  },
+  "templates": {
+    "404": {
+      "text": "La página que buscas no existe o ha cambiado de lugar."
+    }
+  },
+  "localization": {
+    "country": "País / moneda",
+    "language": "Idioma",
+    "update": "Actualizar"
+  },
+  "password": {
+    "email_placeholder": "Tu email",
+    "notify": "Avisadme",
+    "subscribed": "¡Gracias! Te avisaremos al abrir.",
+    "owner_login": "Acceso de la tienda",
+    "enter": "Entrar con contraseña",
+    "enter_button": "Entrar",
+    "password": "Contraseña",
+    "powered_by_html": "Tienda creada con {{ shopify }}"
+  },
+  "gift_card": {
+    "kicker": "Tarjeta regalo",
+    "title": "Tu tarjeta regalo de {{ value }}",
+    "balance": "Saldo disponible: {{ value }}",
+    "expired": "Esta tarjeta regalo ha caducado o está desactivada.",
+    "expires_on": "Caduca el {{ date }}",
+    "copy": "Copiar código",
+    "apple_wallet": "Añadir a Apple Wallet",
+    "shop": "Ir a la tienda",
+    "print": "Imprimir"
+  },
+  "customer": {
+    "kicker": "Mi cuenta",
+    "email": "Email",
+    "password": "Contraseña",
+    "password_confirm": "Repite la contraseña",
+    "first_name": "Nombre",
+    "last_name": "Apellidos",
+    "login": {
+      "title": "Iniciar sesión",
+      "submit": "Entrar",
+      "forgot": "¿Has olvidado tu contraseña?",
+      "create": "Crear una cuenta",
+      "guest": "Continuar como invitada"
+    },
+    "recover": {
+      "title": "Restablecer contraseña",
+      "text": "Te enviaremos un email para restablecerla.",
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "success": "Te hemos enviado un email con un enlace para cambiar tu contraseña."
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "submit": "Crear",
+      "newsletter": "Quiero recibir novedades y ofertas",
+      "have_account": "Ya tengo cuenta"
+    },
+    "account": {
+      "hello": "Hola, {{ name }}",
+      "logout": "Cerrar sesión",
+      "orders": "Historial de pedidos",
+      "no_orders": "Todavía no has hecho ningún pedido.",
+      "details": "Datos de la cuenta",
+      "back": "Volver a la cuenta",
+      "view_addresses": {
+        "one": "Ver direcciones ({{ count }})",
+        "other": "Ver direcciones ({{ count }})"
+      }
+    },
+    "order": {
+      "kicker": "Pedido",
+      "title": "Pedido {{ name }}",
+      "placed_on": "Realizado el",
+      "cancelled": "Pedido cancelado el {{ date }}",
+      "number": "Pedido",
+      "date": "Fecha",
+      "payment": "Pago",
+      "fulfillment": "Envío",
+      "total": "Total",
+      "product": "Producto",
+      "price": "Precio",
+      "quantity": "Cantidad",
+      "subtotal": "Subtotal",
+      "shipping": "Envío",
+      "tax": "Impuestos",
+      "track": "Seguir envío",
+      "billing_address": "Dirección de facturación",
+      "shipping_address": "Dirección de envío"
+    },
+    "addresses": {
+      "title": "Tus direcciones",
+      "default": "Predeterminada",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "delete_confirm": "¿Seguro que quieres eliminar esta dirección?",
+      "update": "Guardar dirección",
+      "add": "Añadir dirección",
+      "company": "Empresa",
+      "address1": "Dirección",
+      "address2": "Piso, puerta… (opcional)",
+      "city": "Ciudad",
+      "zip": "Código postal",
+      "country": "País",
+      "province": "Provincia",
+      "phone": "Teléfono",
+      "set_default": "Usar como dirección predeterminada"
+    },
+    "reset": {
+      "title": "Nueva contraseña",
+      "text": "Escribe tu nueva contraseña.",
+      "submit": "Guardar contraseña"
+    },
+    "activate": {
+      "title": "Activar cuenta",
+      "text": "Crea una contraseña para activar tu cuenta.",
+      "submit": "Activar",
+      "decline": "Rechazar invitación"
+    }
+  }
+}

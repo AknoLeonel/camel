@@ -1,0 +1,112 @@
+{%- liquid
+  assign s = section.settings
+  assign col = s.collection
+  if col == blank
+    assign col = collections['all']
+  endif
+  assign has_products = false
+  if col.products_count > 0
+    assign has_products = true
+  endif
+-%}
+<section class="collection" id="coleccion" aria-labelledby="ColTitle-{{ section.id }}" data-chip-scope>
+  <div class="wrap">
+    <div class="sec-head">
+      {%- if s.kicker != blank -%}<p class="kicker reveal">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="title" id="ColTitle-{{ section.id }}">{% render 'title-lines', text: s.title %}</h2>
+      {%- if s.aside != blank -%}<p class="sec-head__aside reveal">{{ s.aside | escape }}</p>{%- endif -%}
+    </div>
+
+    {%- if s.chips != 'none' -%}
+      <div class="chips reveal" role="group" aria-label="{{ 'sections.featured.filter_label' | t }}">
+        <button class="fchip is-active" type="button" data-filter="*" aria-pressed="true">{{ 'sections.featured.all' | t }}</button>
+        {%- if s.chips == 'collections' and section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign bc = block.settings.collection -%}
+            {%- assign label = block.settings.label | default: bc.title -%}
+            {%- if bc != blank and label != blank -%}
+              <button class="fchip" type="button" data-filter="{{ bc.handle }}" data-filter-by="cols" aria-pressed="false" {{ block.shopify_attributes }}>{{ label | escape }}</button>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- elsif has_products -%}
+          {%- for t in col.all_types -%}
+            {%- if t != blank -%}
+              <button class="fchip" type="button" data-filter="{{ t | handleize }}" data-filter-by="type" aria-pressed="false">{{ t | escape }}</button>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign demo_types = 'Pendientes,Collares,Anillos,Pulseras,Bolsos,Gafas,Relojes' | split: ',' -%}
+          {%- for t in demo_types -%}
+            <button class="fchip" type="button" data-filter="{{ t | handleize }}" data-filter-by="type" aria-pressed="false">{{ t }}</button>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="grid" data-grid aria-live="polite">
+      {%- if has_products -%}
+        {%- for product in col.products limit: s.limit -%}
+          {%- assign lazy_img = false -%}
+          {%- if forloop.index > 4 -%}{%- assign lazy_img = true -%}{%- endif -%}
+          {% render 'product-card', product: product, index: forloop.index0, lazy: lazy_img %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Tienda sin productos: tarjetas de muestra (se sustituyen solas al crear productos). {%- endcomment -%}
+        {% render 'product-card-placeholder', title: 'Pendientes Argolla Trenzada', type: 'Pendientes', price: '12,99 €', compare: '16,24 €', badge: '-20 %', image: 'demo-pendientes-argolla.jpg', index: 0 %}
+        {% render 'product-card-placeholder', title: 'Bolsos Camel', type: 'Bolsos', price: '35,00 €', compare: '43,75 €', badge: '-20 %', image: 'demo-bolsos.jpg', index: 1 %}
+        {% render 'product-card-placeholder', title: 'Collar Gota de Luz', type: 'Collares', art: 'necklace', index: 2 %}
+        {% render 'product-card-placeholder', title: 'Anillo Solitario', type: 'Anillos', art: 'ring', index: 3 %}
+        {% render 'product-card-placeholder', title: 'Pulsera Riviera', type: 'Pulseras', art: 'tennis', index: 4 %}
+        {% render 'product-card-placeholder', title: 'Gafas de Sol Camel', type: 'Gafas', art: 'glasses', index: 5 %}
+        {% render 'product-card-placeholder', title: 'Reloj Dorado', type: 'Relojes', art: 'watch', index: 6 %}
+        {% render 'product-card-placeholder', title: 'Mini Aros Brillo', type: 'Pendientes', art: 'huggies', index: 7 %}
+      {%- endif -%}
+    </ul>
+
+    <div class="collection__foot reveal">
+      {%- if s.button_label != blank -%}
+        <a class="btn btn--line" href="{% if has_products %}{{ col.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}"><span>{{ s.button_label | escape }}</span></a>
+      {%- endif -%}
+      {%- if s.note != blank -%}<div class="grid-note">{{ s.note }}</div>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Colección destacada",
+  "class": "section-featured",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Colección" },
+    { "type": "text", "id": "title", "label": "Título", "info": "| separa líneas, *cursiva dorada*.", "default": "Piezas para|cada *momento*" },
+    { "type": "text", "id": "aside", "label": "Texto lateral" },
+    { "type": "collection", "id": "collection", "label": "Colección", "info": "Vacío = todos los productos." },
+    { "type": "range", "id": "limit", "label": "Número de productos", "min": 4, "max": 24, "step": 4, "default": 12 },
+    {
+      "type": "select",
+      "id": "chips",
+      "label": "Filtros rápidos (chips)",
+      "options": [
+        { "value": "type", "label": "Por tipo de producto" },
+        { "value": "collections", "label": "Por colecciones (bloques)" },
+        { "value": "none", "label": "Sin filtros" }
+      ],
+      "default": "type",
+      "info": "\"Por colecciones\" usa los bloques de esta sección."
+    },
+    { "type": "text", "id": "button_label", "label": "Botón", "default": "Ver toda la colección" },
+    { "type": "richtext", "id": "note", "label": "Nota bajo la rejilla" }
+  ],
+  "blocks": [
+    {
+      "type": "chip",
+      "name": "Chip de colección",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Colección" },
+        { "type": "text", "id": "label", "label": "Texto (opcional)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Colección destacada" }]
+}
+{% endschema %}

@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "kicker": "Contacto",
+        "title": "Hablemos de|tu *próxima joya*",
+        "text": "<p>Escríbenos y te respondemos lo antes posible. También puedes hablar con nosotras por WhatsApp.</p>"
+      }
+    },
+    "whatsapp": {
+      "type": "contact-cta",
+      "settings": {
+        "kicker": "WhatsApp",
+        "title": "¿Prefieres|*WhatsApp*?",
+        "text": "Te respondemos personalmente. Envíos desde España a toda Europa.",
+        "button_label": "Escribir por WhatsApp",
+        "whatsapp_text": "¡Hola Camel! Me gustaría hacer una consulta.",
+        "phone_display": "+34 684 76 50 61"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "form",
+    "whatsapp"
+  ]
+}

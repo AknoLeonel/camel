@@ -1,0 +1,61 @@
+<section class="cats cats--page">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">{{ 'collections.kicker' | t }}</p>
+      <h1 class="title in">{% render 'title-lines', text: section.settings.title %}</h1>
+    </div>
+    <ul class="tiles-grid">
+      {%- liquid
+        case section.settings.sort
+          when 'products_high', 'products_low'
+            assign list = collections | sort: 'all_products_count'
+          when 'date', 'date_reversed'
+            assign list = collections | sort: 'published_at'
+          else
+            assign list = collections
+        endcase
+        if section.settings.sort == 'products_high' or section.settings.sort == 'date_reversed'
+          assign list = list | reverse
+        endif
+      -%}
+      {%- for c in list -%}
+        {%- capture art -%}{% render 'art-key', type: c.title %}{%- endcapture -%}
+        <li class="reveal" style="--d:{{ forloop.index0 | modulo: 4 }}">
+          <a class="tile" href="{{ c.url }}">
+            <span class="tile__media{% if c.featured_image %} has-photo{% endif %}">
+              {%- if c.featured_image -%}
+                {{ c.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 1100px) 270px, 45vw', alt: '' }}
+              {%- else -%}
+                {% render 'jewel-art', name: art %}
+              {%- endif -%}
+            </span>
+            <span class="tile__foot"><span class="tile__num">{{ c.all_products_count }}</span><span class="tile__name">{{ c.title }}</span></span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lista de colecciones",
+  "class": "section-list-collections",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Todas las|*colecciones*" },
+    {
+      "type": "select",
+      "id": "sort",
+      "label": "Orden",
+      "options": [
+        { "value": "alphabetical", "label": "Alfabético" },
+        { "value": "products_high", "label": "Más productos primero" },
+        { "value": "products_low", "label": "Menos productos primero" },
+        { "value": "date_reversed", "label": "Más nuevas primero" },
+        { "value": "date", "label": "Más antiguas primero" }
+      ],
+      "default": "alphabetical"
+    }
+  ]
+}
+{% endschema %}

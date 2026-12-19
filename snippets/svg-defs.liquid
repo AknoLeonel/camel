@@ -1,0 +1,218 @@
+{%- comment -%} Biblioteca SVG: degradados, nudo del logotipo, peana y piezas dibujadas (se usa con jewel-art / logo-camel). Se imprime una sola vez en layout/theme.liquid. {%- endcomment -%}
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e7bf"/>
+      <stop offset=".3" stop-color="#e4c88a"/>
+      <stop offset=".55" stop-color="#c7a25a"/>
+      <stop offset=".8" stop-color="#9a7638"/>
+      <stop offset="1" stop-color="#d9b874"/>
+    </linearGradient>
+    <linearGradient id="gGoldV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1dca8"/>
+      <stop offset=".5" stop-color="#c7a25a"/>
+      <stop offset="1" stop-color="#9a7638"/>
+    </linearGradient>
+    <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f5f2"/>
+      <stop offset=".35" stop-color="#cfcac3"/>
+      <stop offset=".6" stop-color="#8f8981"/>
+      <stop offset="1" stop-color="#d8d3cc"/>
+    </linearGradient>
+    <linearGradient id="gStone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#f4ede3"/>
+      <stop offset="1" stop-color="#d6c6b1"/>
+    </linearGradient>
+    <linearGradient id="gPlinthTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf7f1"/>
+      <stop offset="1" stop-color="#ece1d2"/>
+    </linearGradient>
+    <linearGradient id="gPlinthFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9ddcd"/>
+      <stop offset="1" stop-color="#d9c8b2"/>
+    </linearGradient>
+    <linearGradient id="gLeather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ead9c3"/>
+      <stop offset=".6" stop-color="#d3b897"/>
+      <stop offset="1" stop-color="#bf9f7b"/>
+    </linearGradient>
+    <linearGradient id="gLens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a735c"/>
+      <stop offset="1" stop-color="#3a2d22"/>
+    </linearGradient>
+    <linearGradient id="gBoxOut" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcc8ae"/>
+      <stop offset="1" stop-color="#bfa384"/>
+    </linearGradient>
+    <linearGradient id="gSatin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf9f3"/>
+      <stop offset="1" stop-color="#eee2d1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Nudo del logotipo: una hebra (se repite desplazada) -->
+  <symbol id="knot-strand" viewBox="0 0 240 150">
+    <path pathLength="1" d="M6 96C40 100 78 92 100 78C122 62 140 30 128 14C118 2 96 10 98 30C100 56 112 86 132 112C150 134 196 128 196 96C196 62 160 50 126 52C88 54 62 74 70 100C78 124 120 132 160 112C182 100 206 80 236 74"/>
+  </symbol>
+
+  <!-- Peana de piedra / mármol (debajo de cada pieza dibujada) -->
+  <symbol id="plinth" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="197" rx="74" ry="4" fill="#2a211a" opacity=".08"/>
+    <path d="M52 147h96l12 12H40z" fill="url(#gPlinthTop)"/>
+    <path d="M40 159h120v38H40z" fill="url(#gPlinthFront)"/>
+    <path d="M40 159h120" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/>
+    <g fill="none" stroke="#b9a487" stroke-opacity=".35" stroke-width=".6">
+      <path d="M46 168c14 4 22-2 34 3s20 10 34 6 24-6 40-1"/>
+      <path d="M58 186c10-6 22-4 30-8M120 192c8-5 20-3 32-9"/>
+      <path d="M70 151c10 2 18 0 30 2"/>
+    </g>
+  </symbol>
+
+  <!-- Anillo solitario -->
+  <symbol id="art-ring" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="182" rx="40" ry="4" fill="#2a211a" opacity=".1"/>
+    <circle cx="100" cy="124" r="52" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="8"/>
+    <path d="M58 100a52 52 0 0 1 30-26" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+    <path d="M86 72h28l-6 12h-16z" style="fill:var(--metal,url(#gGold))"/>
+    <g stroke="#fff" stroke-opacity=".7" stroke-width=".5" stroke-linejoin="round">
+      <polygon points="72,62 86,50 86,62" fill="#ffffff"/>
+      <polygon points="86,50 95,50 86,62" fill="#f1ebe3"/>
+      <polygon points="86,62 95,50 100,62" fill="#fbf8f4"/>
+      <polygon points="95,50 105,50 100,62" fill="#e2d8cb"/>
+      <polygon points="100,62 105,50 114,62" fill="#ffffff"/>
+      <polygon points="105,50 114,50 114,62" fill="#ebe3d8"/>
+      <polygon points="114,62 114,50 128,62" fill="#d8ccbd"/>
+      <polygon points="72,62 86,62 100,92" fill="#cfc1af"/>
+      <polygon points="86,62 100,62 100,92" fill="#f7f3ee"/>
+      <polygon points="100,62 114,62 100,92" fill="#e0d5c7"/>
+      <polygon points="114,62 128,62 100,92" fill="#bfae99"/>
+    </g>
+    <g fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="2.4" stroke-linecap="round">
+      <path d="M73 58l13 22"/><path d="M127 58l-13 22"/>
+    </g>
+  </symbol>
+
+  <!-- Anillo eternity -->
+  <symbol id="art-band" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="182" rx="46" ry="4" fill="#2a211a" opacity=".1"/>
+    <ellipse cx="100" cy="112" rx="60" ry="58" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="11"/>
+    <ellipse cx="100" cy="112" rx="60" ry="58" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 9" opacity=".95"/>
+  </symbol>
+
+  <!-- Collar con colgante gota -->
+  <symbol id="art-necklace" viewBox="0 0 200 200">
+    <path d="M28 18C34 98 74 136 100 138C126 136 166 98 172 18" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="1.2"/>
+    <path d="M28 18C34 98 74 136 100 138C126 136 166 98 172 18" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="3" stroke-dasharray="3.5 2.4" stroke-linecap="round"/>
+    <circle cx="100" cy="143" r="4" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="2"/>
+    <path d="M100 148C90 162 86 172 100 184C114 172 110 162 100 148Z" fill="url(#gStone)" style="stroke:var(--metal,url(#gGold))" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M96 160c-2 4-3 8-1 12" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- Collar doble con puntos de luz -->
+  <symbol id="art-chain" viewBox="0 0 200 200">
+    <path d="M24 16C30 110 76 150 100 152C124 150 170 110 176 16" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="1.2"/>
+    <path d="M38 16C44 86 80 118 100 120C120 118 156 86 162 16" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="2.4" stroke-dasharray="2.8 2" stroke-linecap="round"/>
+    <circle cx="100" cy="126" r="6.5" fill="url(#gStone)" style="stroke:var(--metal,url(#gGold))" stroke-width="2"/>
+    <circle cx="100" cy="159" r="4" fill="url(#gStone)" style="stroke:var(--metal,url(#gGold))" stroke-width="1.6"/>
+  </symbol>
+
+  <!-- Aros trenzados -->
+  <symbol id="art-hoops" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="180" rx="62" ry="4" fill="#2a211a" opacity=".1"/>
+    <g fill="none" stroke-linecap="round">
+      <g style="stroke:var(--metal,url(#gGold))" stroke-width="7">
+        <ellipse cx="68" cy="116" rx="30" ry="58"/>
+        <ellipse cx="134" cy="116" rx="30" ry="58"/>
+      </g>
+      <g stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-dasharray=".8 3.6">
+        <ellipse cx="68" cy="116" rx="30" ry="58"/>
+        <ellipse cx="134" cy="116" rx="30" ry="58"/>
+      </g>
+      <path d="M68 58c-5-10 3-18 9-14" style="stroke:var(--metal,url(#gGold))" stroke-width="2"/>
+      <path d="M134 58c-5-10 3-18 9-14" style="stroke:var(--metal,url(#gGold))" stroke-width="2"/>
+    </g>
+  </symbol>
+
+  <!-- Mini aros con brillantes -->
+  <symbol id="art-huggies" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="174" rx="56" ry="4" fill="#2a211a" opacity=".1"/>
+    <g fill="none" stroke-linecap="round">
+      <circle cx="68" cy="122" r="26" style="stroke:var(--metal,url(#gGold))" stroke-width="10"/>
+      <circle cx="68" cy="122" r="26" stroke="#fff" stroke-width="3.4" stroke-dasharray="0 7.5" transform="rotate(-150 68 122)"/>
+      <circle cx="134" cy="122" r="26" style="stroke:var(--metal,url(#gGold))" stroke-width="10"/>
+      <circle cx="134" cy="122" r="26" stroke="#fff" stroke-width="3.4" stroke-dasharray="0 7.5"/>
+    </g>
+  </symbol>
+
+  <!-- Pulsera de eslabones -->
+  <symbol id="art-bracelet" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="166" rx="70" ry="5" fill="#2a211a" opacity=".1"/>
+    <ellipse cx="100" cy="118" rx="72" ry="38" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="2"/>
+    <ellipse cx="100" cy="118" rx="72" ry="38" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="9" stroke-dasharray="9 4" stroke-linecap="round"/>
+    <ellipse cx="100" cy="118" rx="72" ry="38" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="6 7"/>
+  </symbol>
+
+  <!-- Pulsera riviera -->
+  <symbol id="art-tennis" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="164" rx="70" ry="5" fill="#2a211a" opacity=".1"/>
+    <ellipse cx="100" cy="118" rx="70" ry="36" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="8"/>
+    <ellipse cx="100" cy="118" rx="70" ry="36" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 8.6"/>
+  </symbol>
+
+  <!-- Bolso bandolera con cadena -->
+  <symbol id="art-bag" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="180" rx="60" ry="4" fill="#2a211a" opacity=".1"/>
+    <path d="M58 104C56 60 76 26 100 26S144 60 142 104" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="3.2" stroke-dasharray="4 2.4" stroke-linecap="round"/>
+    <path d="M58 104C56 60 76 26 100 26S144 60 142 104" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="1"/>
+    <rect x="46" y="100" width="108" height="78" rx="12" fill="url(#gLeather)"/>
+    <path d="M46 112q0-12 12-12h84q12 0 12 12v14q-54 30-108 0z" fill="#e8d7c0"/>
+    <path d="M46 126q54 30 108 0" fill="none" stroke="#a88a68" stroke-opacity=".5" stroke-width="1"/>
+    <path d="M52 108q2-4 8-4h80" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/>
+    <rect x="92" y="134" width="16" height="11" rx="3" style="fill:var(--metal,url(#gGold))"/>
+    <circle cx="58" cy="104" r="3" style="fill:var(--metal,url(#gGold))"/>
+    <circle cx="142" cy="104" r="3" style="fill:var(--metal,url(#gGold))"/>
+  </symbol>
+
+  <!-- Gafas de sol -->
+  <symbol id="art-glasses" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="168" rx="64" ry="4" fill="#2a211a" opacity=".1"/>
+    <path d="M30 108L18 92M170 108L182 92" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 104q0-10 12-10h38q10 0 10 12v8q0 28-30 28-30 0-30-30z" fill="url(#gLens)" fill-opacity=".9" style="stroke:var(--metal,url(#gGold))" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M168 104q0-10-12-10h-38q-10 0-10 12v8q0 28 30 28 30 0 30-30z" fill="url(#gLens)" fill-opacity=".9" style="stroke:var(--metal,url(#gGold))" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M92 102q8-7 16 0" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="3" stroke-linecap="round"/>
+    <path d="M42 104q4-4 14-4M126 104q4-4 14-4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- Reloj -->
+  <symbol id="art-watch" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="176" rx="62" ry="4" fill="#2a211a" opacity=".1"/>
+    <ellipse cx="100" cy="128" rx="66" ry="34" fill="none" style="stroke:var(--metal,url(#gGold))" stroke-width="10" stroke-dasharray="7 3"/>
+    <circle cx="100" cy="122" r="36" style="fill:var(--metal,url(#gGold))"/>
+    <circle cx="100" cy="122" r="30" fill="#fbf7f1"/>
+    <circle cx="100" cy="122" r="30" fill="none" stroke="#e6d6c3" stroke-width="1"/>
+    <g stroke="#9a7638" stroke-width="1.6" stroke-linecap="round">
+      <path d="M100 96v5M100 143v5M74 122h5M121 122h5"/>
+    </g>
+    <path d="M100 122V106M100 122l10 6" stroke="#2a211a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <circle cx="100" cy="122" r="2" fill="#9a7638"/>
+    <rect x="136" y="117" width="6" height="10" rx="2" style="fill:var(--metal,url(#gGold))"/>
+  </symbol>
+
+  <!-- Estuche de regalo (tonos crema) -->
+  <symbol id="art-box" viewBox="0 0 240 220">
+    <ellipse cx="120" cy="206" rx="92" ry="6" fill="#2a211a" opacity=".1"/>
+    <path d="M44 34q0-14 14-14h124q14 0 14 14v70H44z" fill="url(#gBoxOut)"/>
+    <path d="M56 36q0-6 6-6h116q6 0 6 6v62H56z" fill="url(#gSatin)"/>
+    <path d="M36 112h168v74q0 14-14 14H50q-14 0-14-14z" fill="url(#gBoxOut)"/>
+    <rect x="62" y="122" width="116" height="40" rx="20" fill="#cdb597"/>
+    <path d="M112 124h16v36h-16z" fill="#a88b6a"/>
+    <rect x="36" y="106" width="168" height="4" rx="2" fill="url(#gGold)"/>
+  </symbol>
+  <symbol id="art-box-front" viewBox="0 0 240 220">
+    <path d="M36 143h168v43q0 14-14 14H50q-14 0-14-14z" fill="url(#gBoxOut)"/>
+    <path d="M62 143h116a20 20 0 0 1-20 19H82a20 20 0 0 1-20-19z" fill="#cdb597"/>
+    <path d="M112 143h16v19h-16z" fill="#a88b6a"/>
+    <path d="M36 143h168" stroke="#fff" stroke-opacity=".35"/>
+  </symbol>
+</svg>

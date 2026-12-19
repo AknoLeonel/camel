@@ -1,0 +1,62 @@
+{%- comment -%}
+  Pieza dorada dibujada (SVG) sobre peana de mármol. Requiere snippets/svg-defs (ya incluido en el layout).
+
+  Parámetros:
+  - name: hoops | huggies | ring | band | necklace | chain | bracelet | tennis | bag | glasses | watch | box
+          (también acepta tipos de producto: Pendientes, Collares, Anillos, Pulseras, Bolsos, Gafas, Relojes)
+  - plinth: false para dibujar la pieza sin peana (por defecto true)
+  - metal: 'steel' para acero plateado (por defecto oro)
+  - class: clase CSS opcional
+
+  Uso: {% render 'jewel-art', name: 'hoops' %}
+{%- endcomment -%}
+{%- liquid
+  assign key = name | default: 'ring' | downcase | strip
+  case key
+    when 'pendientes', 'pendiente', 'earrings', 'aros', 'argollas'
+      assign key = 'hoops'
+    when 'collares', 'collar', 'necklaces', 'colgantes'
+      assign key = 'necklace'
+    when 'anillos', 'anillo', 'rings'
+      assign key = 'ring'
+    when 'pulseras', 'pulsera', 'bracelets', 'brazaletes'
+      assign key = 'bracelet'
+    when 'bolsos', 'bolso', 'bags', 'bolsas'
+      assign key = 'bag'
+    when 'gafas', 'gafas de sol', 'sunglasses', 'glasses'
+      assign key = 'glasses'
+    when 'relojes', 'reloj', 'watches'
+      assign key = 'watch'
+    when 'regalo', 'regalos', 'gift', 'gift box', 'estuche'
+      assign key = 'box'
+  endcase
+
+  assign known = 'hoops,huggies,ring,band,necklace,chain,bracelet,tennis,bag,glasses,watch,box' | split: ','
+  unless known contains key
+    assign key = 'ring'
+  endunless
+
+  case key
+    when 'necklace'
+      assign y = 22
+    when 'chain'
+      assign y = 20
+    when 'tennis'
+      assign y = 34
+    when 'bracelet'
+      assign y = 32
+    when 'glasses'
+      assign y = 36
+    when 'watch'
+      assign y = 28
+    else
+      assign y = 26
+  endcase
+-%}
+{%- if key == 'box' -%}
+  <svg class="jewel-art{% if class %} {{ class }}{% endif %}" viewBox="0 0 240 220" aria-hidden="true" focusable="false"><use href="#art-box"/></svg>
+{%- elsif plinth == false -%}
+  <svg class="jewel-art{% if class %} {{ class }}{% endif %}" viewBox="0 0 200 200" aria-hidden="true" focusable="false"{% if metal == 'steel' %} style="--metal:url(#gSteel)"{% endif %}><use href="#art-{{ key }}" width="200" height="200"/></svg>
+{%- else -%}
+  <svg class="jewel-art{% if class %} {{ class }}{% endif %}" viewBox="0 0 200 200" aria-hidden="true" focusable="false"{% if metal == 'steel' %} style="--metal:url(#gSteel)"{% endif %}><use href="#plinth" width="200" height="200"/><g transform="translate(28 {{ y }}) scale(.72)"><use href="#art-{{ key }}" width="200" height="200"/></g></svg>
+{%- endif -%}

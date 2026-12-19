@@ -1,0 +1,53 @@
+{%- liquid
+  assign s = section.settings
+  if s.button_link != blank
+    assign link = s.button_link
+  else
+    capture link
+      render 'whatsapp-link', text: s.whatsapp_text
+    endcapture
+  endif
+-%}
+<section class="gift" id="regalo" aria-labelledby="GiftTitle-{{ section.id }}">
+  <div class="wrap gift__in">
+    <div class="gift__art reveal{% if s.image != blank %} gift__art--photo{% endif %}" aria-hidden="true">
+      <span class="gift__halo"></span>
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 1100px) 420px, 80vw', alt: '', class: 'gift__img' }}
+      {%- else -%}
+        <svg class="gift__box" viewBox="0 0 240 220"><use href="#art-box"/></svg>
+        <svg class="gift__ring" viewBox="0 0 200 200"><use href="#art-ring"/></svg>
+        <svg class="gift__front" viewBox="0 0 240 220"><use href="#art-box-front"/></svg>
+      {%- endif -%}
+    </div>
+    <div class="gift__copy">
+      {%- if s.kicker != blank -%}<p class="kicker reveal">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="title" id="GiftTitle-{{ section.id }}">{% render 'title-lines', text: s.title %}</h2>
+      {%- if s.text != blank -%}<div class="gift__text reveal">{{ s.text }}</div>{%- endif -%}
+      <div class="gift__cta reveal">
+        {%- if s.button_label != blank -%}
+          <a class="btn btn--line" href="{{ link }}"{% if link contains 'wa.me' %} target="_blank" rel="noopener"{% endif %}><span>{{ s.button_label | escape }}</span></a>
+        {%- endif -%}
+        {%- if s.note != blank -%}<span class="gift__note">{{ s.note | escape }}</span>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial: para regalar",
+  "class": "section-gift",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Para regalar" },
+    { "type": "text", "id": "title", "label": "Título", "info": "| separa líneas, *cursiva dorada*.", "default": "Un detalle|que *se recuerda*" },
+    { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Un anillo para celebrar, un collar para decir «te pienso», unos pendientes para estrenar. Cuéntanos para quién es y te ayudamos a elegir la pieza perfecta.</p>" },
+    { "type": "image_picker", "id": "image", "label": "Foto (opcional)", "info": "Vacío = estuche con anillo ilustrado." },
+    { "type": "text", "id": "button_label", "label": "Botón", "default": "Preparar un regalo" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón", "info": "Vacío = WhatsApp con el mensaje de abajo." },
+    { "type": "text", "id": "whatsapp_text", "label": "Mensaje de WhatsApp", "default": "¡Hola Camel! Quiero preparar un regalo. ¿Me ayudáis a elegir?" },
+    { "type": "text", "id": "note", "label": "Nota junto al botón", "default": "Te asesoramos por WhatsApp" }
+  ],
+  "presets": [{ "name": "Editorial: para regalar" }]
+}
+{% endschema %}

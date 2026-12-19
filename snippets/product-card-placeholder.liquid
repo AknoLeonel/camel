@@ -1,0 +1,26 @@
+{%- comment -%}
+  Tarjeta de muestra (cuando la colección aún no tiene productos). Solo ilustrativa: enlaza al catálogo.
+  Parámetros: title, type, art, price (texto), compare (texto), badge, image (nombre de asset), index
+{%- endcomment -%}
+{%- assign d = index | default: 0 | modulo: 4 -%}
+<li class="card reveal card--demo" style="--d:{{ d }}" data-card data-type="{{ type | handleize }}" data-cols="{{ type | handleize }}">
+  <div class="card__frame">
+    <a class="card__media{% if image != blank %} has-photo card__media--framed{% endif %}" href="{{ routes.all_products_collection_url }}" tabindex="-1" aria-hidden="true">
+      {%- if image != blank -%}
+        <span class="ph"><img class="ph__img" src="{{ image | asset_url }}" alt="{{ title | escape }}" width="174" height="162" loading="lazy" decoding="async"></span>
+      {%- else -%}
+        {% render 'jewel-art', name: art %}
+      {%- endif -%}
+      <span class="card__qv">{{ 'products.view' | t }}</span>
+    </a>
+    {%- if badge != blank -%}<span class="badge">{{ badge }}</span>{%- endif -%}
+  </div>
+  <div class="card__body">
+    <p class="card__cat">{{ type }}</p>
+    <h3 class="card__name"><a href="{{ routes.all_products_collection_url }}">{{ title }}</a></h3>
+    <div class="card__price"><div class="price{% if compare != blank %} price--sale{% endif %}">
+      <span class="price__now{% if price == blank %} price__ask{% endif %}">{%- if price != blank -%}{{ price }}{%- else -%}{{ 'products.ask_price' | t }}{%- endif -%}</span>
+      {%- if compare != blank -%}<s class="price__was">{{ compare }}</s>{%- endif -%}
+    </div></div>
+  </div>
+</li>

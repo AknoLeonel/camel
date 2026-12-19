@@ -1,0 +1,38 @@
+{%- liquid
+  assign text_1 = section.settings.text | default: settings.announcement_text
+-%}
+{%- if text_1 != blank or section.settings.text_2 != blank -%}
+  <div class="announce">
+    <p>
+      {%- if section.settings.link != blank -%}<a href="{{ section.settings.link }}">{%- endif -%}
+      {{ text_1 | escape }}
+      {%- if section.settings.text_2 != blank %} <span aria-hidden="true">·</span> <span class="announce__x">{{ section.settings.text_2 | escape }}</span>{% endif -%}
+      {%- if section.settings.link != blank -%}</a>{%- endif -%}
+    </p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Barra de anuncio",
+  "class": "section-announce",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Mensaje principal",
+      "info": "Si se deja vacío se usa el texto de Ajustes del tema > Anuncio.",
+      "default": "Envíos desde España a toda Europa"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Mensaje secundario (solo escritorio)",
+      "default": "Joyas waterproof & hipoalergénicas"
+    },
+    { "type": "url", "id": "link", "label": "Enlace (opcional)" }
+  ],
+  "presets": [{ "name": "Barra de anuncio" }]
+}
+{% endschema %}

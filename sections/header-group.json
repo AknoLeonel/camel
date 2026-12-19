@@ -1,0 +1,25 @@
+{
+  "type": "header",
+  "name": "Cabecera",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text_2": "Joyas waterproof & hipoalergénicas"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "sticky": true,
+        "show_search": true,
+        "show_account": true
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}
